@@ -21,63 +21,36 @@ const axes = [
 ];
 
 export default function PolarIndex({ variant = 1 }: { variant?: number }) {
+  if (variant === 1) {
+    return (
+      <div className={`stage s17 v${variant}`}>
+        <div className="axis-table">
+          <div className="ax-head">
+            <span>Axis</span>
+            <span>Value</span>
+            <span />
+          </div>
+          {axes.map((axis) => (
+            <div className={`ax-row${axis.value === 1 ? " is-acc" : ""}`} key={axis.label}>
+              <span className="ax-name">{axis.label}</span>
+              <span className="ax-num">{axis.value.toFixed(2)}</span>
+              <span className="ax-bar">
+                <i style={{ width: `${axis.value * 100}%` }} />
+              </span>
+            </div>
+          ))}
+          <div className="ax-foot">
+            <span>8 axes</span>
+            <span>Mean 0.64</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={`stage s17 v${variant}`}>
       <svg viewBox="0 0 320 180" aria-label="Radial index of eight axes">
-        {variant === 1 && (
-          <>
-            <circle className="ring" cx="160" cy="92" r="28" />
-            <circle className="ring" cx="160" cy="92" r="44" />
-            <circle className="ring" cx="160" cy="92" r="60" />
-            <line className="spoke" x1="160" y1="92" x2="160" y2="32" />
-            <line className="spoke" x1="160" y1="92" x2="202.4" y2="49.6" />
-            <line className="spoke-acc" x1="160" y1="92" x2="220" y2="92" />
-            <line className="spoke" x1="160" y1="92" x2="202.4" y2="134.4" />
-            <line className="spoke" x1="160" y1="92" x2="160" y2="152" />
-            <line className="spoke" x1="160" y1="92" x2="117.6" y2="134.4" />
-            <line className="spoke" x1="160" y1="92" x2="100" y2="92" />
-            <line className="spoke" x1="160" y1="92" x2="117.6" y2="49.6" />
-            <circle className="node" cx="160" cy="32" r="1.8" />
-            <circle className="node" cx="202.4" cy="49.6" r="1.8" />
-            <circle className="node-acc" cx="220" cy="92" r="3" />
-            <circle className="node" cx="202.4" cy="134.4" r="1.8" />
-            <circle className="node" cx="160" cy="152" r="1.8" />
-            <circle className="node" cx="117.6" cy="134.4" r="1.8" />
-            <circle className="node" cx="100" cy="92" r="1.8" />
-            <circle className="node" cx="117.6" cy="49.6" r="1.8" />
-            <circle className="core" cx="160" cy="92" r="13" />
-            <text className="core-text" x="160" y="94" textAnchor="middle">
-              S/01
-            </text>
-            <text x="160" y="16" textAnchor="middle">
-              TYPE
-            </text>
-            <text x="211" y="40" textAnchor="start">
-              GRID
-            </text>
-            <text x="232" y="94" textAnchor="start" className="t-acc">
-              ACCENT
-            </text>
-            <text x="211" y="146" textAnchor="start">
-              LINE
-            </text>
-            <text x="160" y="168" textAnchor="middle">
-              COLOR
-            </text>
-            <text x="109" y="146" textAnchor="end">
-              MOTION
-            </text>
-            <text x="88" y="94" textAnchor="end">
-              SPACE
-            </text>
-            <text x="109" y="40" textAnchor="end">
-              VOICE
-            </text>
-            <text className="cap" x="16" y="172">
-              8 AXES / 1 ACCENT
-            </text>
-          </>
-        )}
         {variant === 2 && (
           <>
             <circle className="ring" cx={CX} cy={CY} r="44" />

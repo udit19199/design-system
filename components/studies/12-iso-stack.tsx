@@ -42,15 +42,39 @@ const stacks: Plate[][] = [
     { cy: 42, w: 64, h: 32, t: 4 },
     { cy: 24, w: 64, h: 32, t: 4 },
   ],
-  [
-    { cy: 90, w: 104, h: 52, t: 0 },
-    { cy: 90, w: 78, h: 39, t: 0 },
-    { cy: 90, w: 52, h: 26, t: 0 },
-    { cy: 90, w: 26, h: 13, t: 0, acc: true },
-  ],
 ];
 
 export default function IsoStack({ variant = 1 }: { variant?: number }) {
+  if (variant === 3) {
+    return (
+      <div className={`stage s12 v${variant}`}>
+        <svg viewBox="0 0 320 180" aria-label="Plan view of a plate">
+          <rect className="plan-plate" x="70" y="38" width="180" height="104" rx="3" />
+          <circle className="plan-hole" cx="160" cy="90" r="30" />
+          <circle className="plan-core" cx="160" cy="90" r="7" />
+          <line className="plan-center" x1="160" y1="24" x2="160" y2="156" />
+          <line className="plan-center" x1="56" y1="90" x2="264" y2="90" />
+          <circle className="plan-bolt" cx="96" cy="62" r="2.4" />
+          <circle className="plan-bolt" cx="224" cy="62" r="2.4" />
+          <circle className="plan-bolt" cx="96" cy="118" r="2.4" />
+          <circle className="plan-bolt" cx="224" cy="118" r="2.4" />
+          <line className="lead" x1="70" y1="28" x2="250" y2="28" />
+          <line className="lead" x1="70" y1="24" x2="70" y2="32" />
+          <line className="lead" x1="250" y1="24" x2="250" y2="32" />
+          <text x="160" y="26" textAnchor="middle" className="t-dim">180</text>
+          <line className="lead" x1="262" y1="38" x2="262" y2="142" />
+          <line className="lead" x1="258" y1="38" x2="266" y2="38" />
+          <line className="lead" x1="258" y1="142" x2="266" y2="142" />
+          <text x="266" y="90" textAnchor="middle" className="t-dim" transform="rotate(90 266 90)">104</text>
+          <line className="lead" x1="190" y1="90" x2="236" y2="58" />
+          <text x="240" y="58" className="t-acc">Ø 60</text>
+          <text x="16" y="172" className="t-dim">PLAN VIEW / PLATE 04</text>
+          <text x="304" y="172" textAnchor="end" className="t-dim">T 6 / 6061</text>
+        </svg>
+      </div>
+    );
+  }
+
   const plates = stacks[variant - 1] ?? stacks[0];
   const cx = 150;
   return (
@@ -93,29 +117,6 @@ export default function IsoStack({ variant = 1 }: { variant?: number }) {
             </text>
             <text x="16" y="172" className="t-dim">
               STACK / 08
-            </text>
-          </>
-        )}
-        {variant === 3 && (
-          <>
-            <line className="lead" x1="254" y1="90" x2="276" y2="90" />
-            <line className="lead" x1="228" y1="129" x2="248" y2="148" />
-            <line className="lead" x1="202" y1="116" x2="212" y2="152" />
-            <line className="lead" x1="176" y1="103" x2="176" y2="152" />
-            <text x="278" y="92" className="t-acc">
-              CORE
-            </text>
-            <text x="250" y="152" className="t-dim">
-              PLATE 03
-            </text>
-            <text x="212" y="158" className="t-dim">
-              PLATE 02
-            </text>
-            <text x="160" y="164" className="t-dim">
-              PLATE 01
-            </text>
-            <text x="16" y="26" className="t-dim">
-              TOP VIEW / 4 RINGS
             </text>
           </>
         )}

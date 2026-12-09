@@ -1181,3 +1181,148 @@
 .s19.v3 { position: relative; }
 .s19 .fin { font-family: var(--serif); font-size: clamp(52px, 24cqw, 110px); line-height: .8; }
 .s19 .fin-meta { position: absolute; left: 7%; right: 7%; bottom: 9%; display: flex; justify-content: space-between; gap: 10px; font-size: 6px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+
+/* 01 / Node Map, rebuilt variants */
+.s01.v2, .s01.v3 { align-items: center; }
+.s01 .outline { width: 100%; font-size: clamp(7px, 2.7cqw, 11px); }
+.s01 .out-row { display: flex; align-items: baseline; gap: 6px; padding: 4.5px 0; border-bottom: 1px dotted var(--line-soft); }
+.s01 .out-guide { width: 2.2ch; flex: none; color: var(--ink-3); }
+.s01 .out-name { white-space: nowrap; }
+.s01 .out-dots { flex: 1; border-bottom: 1px dotted var(--line); translate: 0 -3px; }
+.s01 .out-size { flex: none; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.s01 .out-row.is-root { border-bottom: 1px solid var(--ink); }
+.s01 .out-row.is-root .out-name { font-weight: 600; }
+.s01 .out-row.is-deep { padding-left: 2.2ch; border-bottom: 0; }
+.s01 .out-row.is-acc, .s01 .out-row.is-acc .out-guide, .s01 .out-row.is-acc .out-size { color: var(--accent); }
+.s01 .out-row.is-acc .out-dots { border-color: var(--accent); }
+.s01 .nest { width: 100%; border: 1px solid var(--ink); }
+.s01 .nest-head { display: flex; justify-content: space-between; gap: 8px; padding: 5px 7px; background: var(--ink); color: var(--paper); font-size: clamp(6px, 2.3cqw, 9px); letter-spacing: .06em; text-transform: uppercase; }
+.s01 .nest-head.is-acc { background: var(--accent); }
+.s01 .nest-row { display: flex; justify-content: space-between; gap: 8px; padding: 4px 7px; border-top: 1px solid var(--line-soft); font-size: clamp(6px, 2.3cqw, 9px); }
+.s01 .nest-row span:last-child { color: var(--ink-3); }
+.s01 .nest-box { margin: 6px 7px 7px 20px; border: 1px solid var(--line); }
+.s01 .nest-box .nest-head { font-size: clamp(5.5px, 2.1cqw, 8px); }
+
+/* 05 / Dot Matrix, rebuilt variants */
+.s05 .dm-ring { fill: none; stroke: var(--accent); stroke-width: .8; stroke-dasharray: 2 2; }
+.s05 .dm-lead { stroke: var(--accent); stroke-width: .6; opacity: .6; }
+.s05 .dm-num { font-size: 4.4px; opacity: .55; }
+
+/* 06 / Exploded Key, rebuilt variants */
+.s06 .xsect { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+.s06 .xs-title { display: flex; justify-content: space-between; gap: 8px; font-size: clamp(5.5px, 2cqw, 7.5px); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.s06 .xs-body { display: flex; gap: 8px; align-items: stretch; }
+.s06 .xs-dim { position: relative; width: 20px; flex: none; border-left: 1px solid var(--ink); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.s06 .xs-dim::before, .s06 .xs-dim::after { content: ""; position: absolute; left: 0; width: 5px; height: 1px; background: var(--ink); }
+.s06 .xs-dim::before { top: -1px; }
+.s06 .xs-dim::after { bottom: -1px; }
+.s06 .xs-dim span { position: absolute; left: 50%; top: 50%; translate: -50% -50%; rotate: -90deg; white-space: nowrap; font-size: 5.5px; letter-spacing: .1em; color: var(--ink-3); }
+.s06 .xs-stack { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding-bottom: 10px; }
+.s06 .xs-layer { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 6px; border: 1px solid var(--ink); background: var(--paper-2); font-size: clamp(5px, 1.9cqw, 7px); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.s06 .xs-layer i { font-style: normal; color: var(--ink-3); }
+.s06 .l-cap { margin: 0 4%; background: linear-gradient(180deg, #34342f, #222220); }
+.s06 .l-dome { margin: 0 10%; }
+.s06 .l-dome::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 3px, rgba(244,243,241,.1) 3px 4px); }
+.s06 .l-contact { margin: 0 16%; background: var(--accent); border-color: var(--accent); color: #111110; }
+.s06 .l-contact i { color: rgba(17,17,16,.6); }
+.s06 .l-pcb { margin: 0 2%; background: var(--dark-2); }
+.s06 .xs-pins { position: absolute; left: 24%; right: 24%; bottom: 0; height: 10px; display: flex; justify-content: space-between; }
+.s06 .xs-pins i { width: 3px; height: 100%; background: var(--ink-3); }
+.s06 .xs-foot { display: flex; justify-content: space-between; font-size: 5.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.s06 .bom { width: 100%; align-self: center; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-size: clamp(6px, 2.4cqw, 9px); }
+.s06 .bom-head, .s06 .bom-row, .s06 .bom-total { display: grid; grid-template-columns: 1fr 1.4fr .7fr; gap: 8px; align-items: baseline; padding: 5px 0; border-top: 1px solid var(--line-soft); }
+.s06 .bom-head { border-top: 0; font-size: .8em; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.s06 .bom-row span:nth-child(2) { color: var(--ink-2); }
+.s06 .bom-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.s06 .bom-total { border-top: 1px solid var(--ink); color: var(--accent); }
+.s06 .bom-total span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.s06 .bom-note { display: flex; justify-content: space-between; gap: 8px; padding-top: 5px; border-top: 1px solid var(--line); font-size: .8em; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+
+/* 09 / Gauge, rebuilt variants */
+.s09 .cal { width: 100%; align-self: center; }
+.s09 .cal-head, .s09 .cal-foot { display: flex; justify-content: space-between; gap: 8px; font-size: clamp(5.5px, 2cqw, 7.5px); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.s09 .cal-head { padding-bottom: 5px; border-bottom: 1px solid var(--ink); }
+.s09 .cal-num { padding: 6px 0 2px; font-family: var(--serif); font-size: clamp(34px, 15cqw, 64px); line-height: .9; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.s09 .cal-num span { margin-left: 6px; font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--ink-3); }
+.s09 .cal-scale { position: relative; display: flex; justify-content: space-between; align-items: flex-start; height: 14px; margin-top: 6px; border-top: 1px solid var(--ink); }
+.s09 .cal-scale i { width: 1px; height: 4px; background: var(--ink-3); }
+.s09 .cal-scale i.is-major { height: 8px; background: var(--ink); }
+.s09 .cal-scale b { position: absolute; top: 0; width: 1px; height: 14px; background: var(--accent); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 18%, transparent); }
+.s09 .cal-labels { display: flex; justify-content: space-between; padding-top: 3px; font-size: 5.5px; letter-spacing: .06em; color: var(--ink-3); }
+.s09 .cal-foot { padding-top: 6px; border-top: 1px solid var(--line); }
+.s09 .cal-foot .is-acc { color: var(--accent); }
+.s09 .ladder { display: grid; grid-template-columns: 10px 16px 1fr; gap: 8px; align-items: stretch; width: 100%; }
+.s09 .ladder-scale { position: relative; display: flex; flex-direction: column-reverse; justify-content: space-between; align-items: flex-end; border-right: 1px solid var(--ink); }
+.s09 .ladder-scale i { width: 4px; height: 1px; background: var(--ink-3); }
+.s09 .ladder-scale i.is-major { width: 8px; background: var(--ink); }
+.s09 .ladder-scale b { position: absolute; right: 0; width: 10px; height: 1px; background: var(--accent); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 18%, transparent); }
+.s09 .ladder-labels { display: flex; flex-direction: column-reverse; justify-content: space-between; font-size: 5.5px; letter-spacing: .06em; color: var(--ink-3); }
+.s09 .ladder-read { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding-left: 6px; }
+.s09 .ladder-read strong { font-family: var(--serif); font-size: clamp(30px, 13cqw, 54px); font-weight: 400; line-height: .85; font-variant-numeric: tabular-nums; }
+.s09 .ladder-read span { font-size: 6.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.s09 .ladder-read em { margin-top: 6px; padding-top: 5px; border-top: 1px dotted var(--line); font-style: normal; font-size: 5.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+
+/* 07 / Doc Graph, rebuilt variants */
+.s07 .dgraph { width: 100%; height: 100%; }
+.s07 .edge { fill: none; stroke: var(--line); stroke-width: 1; }
+.s07 .gnode { fill: var(--ink); font-family: var(--mono); font-size: 6.2px; letter-spacing: .01em; }
+.s07 .gnode-root { font-weight: 600; }
+.s07 .gnode-acc { fill: var(--accent); }
+.s07 .gnode-dim { fill: var(--ink-3); }
+.s07 .gdot { fill: var(--ink); }
+.s07 .gdot-root { fill: var(--accent); }
+.s07 .gdot-acc { fill: var(--accent); }
+.s07 .inspector { width: 100%; align-self: center; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.s07 .ins-head, .s07 .ins-row { display: grid; grid-template-columns: 3ch 8ch 2ch 1fr; gap: 7px; align-items: baseline; padding: 4px 0; border-top: 1px solid var(--line-soft); font-size: clamp(5.5px, 2.2cqw, 8px); }
+.s07 .ins-head { border-top: 0; color: var(--ink-3); text-transform: uppercase; letter-spacing: .1em; }
+.s07 .ins-row span:nth-child(2) { color: var(--ink-3); text-transform: uppercase; letter-spacing: .06em; }
+.s07 .ins-row span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s07 .ins-row.is-acc span:nth-child(2), .s07 .ins-row.is-acc span:last-child { color: var(--accent); }
+.s07 .ins-foot { display: flex; justify-content: space-between; padding-top: 5px; font-size: 5.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+
+/* 02 / Datasheet, rebuilt variant */
+.s02 .pinout { width: 100%; align-self: center; display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+.s02 .pin-col { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.s02 .pin { display: flex; align-items: center; gap: 5px; padding: 2px 0; border-bottom: 1px dotted var(--line); font-size: clamp(5px, 2cqw, 7.5px); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.s02 .pin span { color: var(--ink-3); }
+.s02 .pin b { font-weight: 500; color: var(--ink); }
+.s02 .pin i { flex: 1; min-width: 6px; height: 1px; background: var(--line); }
+.s02 .pin-col.is-right i { order: -1; }
+.s02 .pin.is-acc span, .s02 .pin.is-acc b { color: var(--accent); }
+.s02 .chip { position: relative; width: clamp(44px, 17cqw, 62px); aspect-ratio: .78; display: grid; place-content: center; justify-items: center; gap: 3px; border: 1px solid var(--ink); background: linear-gradient(180deg, var(--paper-2), var(--paper)); }
+.s02 .chip::before { content: ""; position: absolute; left: -3px; top: 22%; bottom: 22%; width: 3px; background: repeating-linear-gradient(180deg, var(--ink-3) 0 1px, transparent 1px 5px); }
+.s02 .chip-mark { font-size: clamp(8px, 3.4cqw, 13px); font-weight: 600; letter-spacing: .02em; }
+.s02 .chip-sub { font-size: 4.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.s02 .chip-dot { position: absolute; left: 5px; top: 5px; width: 3px; height: 3px; border-radius: 50%; background: var(--accent); }
+.s02 .pinout-foot { display: flex; justify-content: space-between; gap: 8px; padding-top: 15px; font-size: 5.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+
+.s02.v3 { flex-direction: column; justify-content: center; }
+.s07 .edge-acc { stroke: var(--accent); }
+
+/* 12 / Iso Stack, rebuilt variant */
+.s12 .plan-plate { fill: var(--paper-2); stroke: var(--ink); }
+.s12 .plan-hole { fill: none; stroke: var(--ink); }
+.s12 .plan-core { fill: var(--accent); }
+.s12 .plan-center { stroke: var(--ink-3); stroke-dasharray: 3 3; }
+.s12 .plan-bolt { fill: var(--ink-3); }
+
+/* 16 / Serial Label, rebuilt variant */
+.s16.v2 { display: flex; align-items: center; padding: 6%; }
+.s16 .device { position: relative; width: 100%; padding: 10px; border: 1px solid var(--line); background: linear-gradient(180deg, #232322, #171716); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 2px 0 #0a0a09; }
+.s16 .device-top { display: flex; justify-content: space-between; padding-bottom: 8px; font-size: 6px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.s16 .device-grille { height: 18px; margin-bottom: 9px; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 4px); }
+.s16 .label-main.is-applied { width: 100%; transform: rotate(-1.2deg); }
+.s16 .device-foot { display: flex; justify-content: space-between; padding-top: 9px; font-size: 5.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+
+/* 17 / Polar Index, rebuilt variant */
+.s17 .axis-table { width: 100%; align-self: center; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.s17 .ax-head, .s17 .ax-row { display: grid; grid-template-columns: 7ch 4.5ch 1fr; gap: 8px; align-items: center; padding: 4px 0; border-top: 1px solid var(--line-soft); font-size: clamp(5.5px, 2.2cqw, 8px); }
+.s17 .ax-head { border-top: 0; color: var(--ink-3); text-transform: uppercase; letter-spacing: .1em; }
+.s17 .ax-name { letter-spacing: .06em; }
+.s17 .ax-num { color: var(--ink-3); font-variant-numeric: tabular-nums; text-align: right; }
+.s17 .ax-bar { display: block; height: 5px; border: 1px solid var(--line); }
+.s17 .ax-bar i { display: block; height: 100%; background: var(--ink-2); }
+.s17 .ax-row.is-acc .ax-name, .s17 .ax-row.is-acc .ax-num { color: var(--accent); }
+.s17 .ax-row.is-acc .ax-bar { border-color: var(--accent); }
+.s17 .ax-row.is-acc .ax-bar i { background: var(--accent); }
+.s17 .ax-foot { display: flex; justify-content: space-between; padding-top: 5px; font-size: 5.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
