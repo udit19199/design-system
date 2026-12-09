@@ -1,8 +1,8 @@
 const layers = [
-  { key: "cap", name: "Cap", material: "ABS", mm: "1.20", h: "18%" },
-  { key: "dome", name: "Dome", material: "Rubber", mm: "0.80", h: "10%" },
-  { key: "contact", name: "Contact", material: "Gold", mm: "0.20", h: "4%" },
-  { key: "pcb", name: "PCB", material: "FR4", mm: "1.60", h: "26%" },
+  { key: "cap", name: "Cap", material: "ABS", mm: "1.20" },
+  { key: "dome", name: "Dome", material: "Rubber", mm: "0.80" },
+  { key: "contact", name: "Contact", material: "Gold", mm: "0.20" },
+  { key: "pcb", name: "PCB", material: "FR4", mm: "1.60" },
 ];
 
 export default function ExplodedKey({ variant = 1 }: { variant?: number }) {
@@ -21,7 +21,7 @@ export default function ExplodedKey({ variant = 1 }: { variant?: number }) {
             </div>
             <div className="xs-stack">
               {layers.map((layer) => (
-                <div className={`xs-layer l-${layer.key}`} key={layer.key} style={{ height: layer.h }}>
+                <div className={`xs-layer l-${layer.key}`} key={layer.key}>
                   <span>{layer.name}</span>
                   <i>{layer.material}</i>
                 </div>

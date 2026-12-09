@@ -1326,3 +1326,8 @@
 .s17 .ax-row.is-acc .ax-bar { border-color: var(--accent); }
 .s17 .ax-row.is-acc .ax-bar i { background: var(--accent); }
 .s17 .ax-foot { display: flex; justify-content: space-between; padding-top: 5px; font-size: 5.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+
+.s06 .l-cap { height: clamp(14px, 6cqw, 26px); }
+.s06 .l-dome { height: clamp(8px, 3.4cqw, 15px); }
+.s06 .l-contact { height: clamp(4px, 1.8cqw, 8px); }
+.s06 .l-pcb { height: clamp(18px, 8cqw, 34px); }
