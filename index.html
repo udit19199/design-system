@@ -1,0 +1,1519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Lab / 20 Studies</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23111110'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%235b8ff5'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #111110;
+  --paper: #191918;
+  --paper-2: #222221;
+  --paper-3: #2a2a28;
+  --ink: #f4f3f1;
+  --ink-2: #d6d5d1;
+  --ink-3: #a9a69f;
+  --line: #363531;
+  --line-soft: #262624;
+  --accent: #5b8ff5;
+  --accent-bright: #8fb3ff;
+  --dark: #0b0b0a;
+  --dark-2: #151514;
+  --mono: "SF Mono", ui-monospace, "IBM Plex Mono", Menlo, Consolas, monospace;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: "Iowan Old Style", "New York", Georgia, "Times New Roman", serif;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, rgba(244, 243, 241, .04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 243, 241, .04) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--accent); color: var(--bg); }
+.page { max-width: 1560px; margin: 0 auto; padding: 26px 26px 14px; }
+
+.mast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 36px;
+  align-items: end;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.eyebrow-dot { width: 7px; height: 7px; background: var(--accent); }
+.sep { color: var(--ink-3); }
+.mast h1 {
+  margin: 16px 0 0;
+  max-width: 15ch;
+  font-family: var(--sans);
+  font-size: clamp(38px, 4.8vw, 68px);
+  font-weight: 500;
+  line-height: .94;
+  letter-spacing: -.045em;
+}
+.mast h1 em {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: -.02em;
+}
+.lede {
+  margin: 18px 0 0;
+  max-width: 58ch;
+  font-size: 10px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  letter-spacing: .01em;
+}
+.mast-meta { display: flex; flex-direction: column; }
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px dotted var(--line);
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.meta-row > span:first-child { color: var(--ink-3); }
+.meta-row > span:last-child { text-align: right; }
+.meta-accent { display: inline-flex; align-items: center; gap: 6px; }
+.meta-accent i { width: 8px; height: 8px; background: var(--accent); }
+.copy-btn {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .18s var(--ease), color .18s var(--ease), opacity .18s var(--ease);
+}
+.copy-btn:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.copy-btn:active:not(:disabled) { transform: scale(.985); }
+.copy-btn:disabled { opacity: .32; cursor: default; }
+.copy-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 9px 0 10px;
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.hint { display: inline-flex; align-items: center; gap: 6px; }
+.hint i { width: 8px; height: 8px; border: 1px solid var(--ink-3); display: inline-block; }
+
+.lab {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 9px 9px 7px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  animation: tile-in .55s var(--ease) both;
+  animation-delay: calc(var(--i) * 22ms);
+  transition: border-color .2s var(--ease), background .2s var(--ease);
+}
+.tile:hover { border-color: var(--ink-3); }
+.tile.is-rated .tile-num { color: var(--accent); }
+.tile-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 1px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.tile-num {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+.tile-name {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tile-tag {
+  margin-left: auto;
+  font-size: 8px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.rate {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+.rate-seg {
+  width: 8px;
+  height: 11px;
+  padding: 0;
+  border: 1px solid var(--ink-3);
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: background .15s var(--ease), border-color .15s var(--ease), transform .15s var(--ease);
+}
+.rate-seg:hover { border-color: var(--ink); }
+.rate-seg:active { transform: scale(.88); }
+.rate-seg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rate-seg.on { background: var(--accent); border-color: var(--accent); }
+.rate-seg.pv { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 32%, transparent); }
+.tile-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+  font-size: 8px;
+  line-height: 1.45;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.tile-foot span:last-child { text-align: right; }
+
+.stage {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin: 9px 0 7px;
+  overflow: hidden;
+}
+.stage.dark { background: var(--dark); color: var(--ink); }
+.stage svg { display: block; width: 100%; height: 100%; }
+.accent { color: var(--accent); }
+.accent-fill { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+
+.s01 { padding: 7% 6%; display: flex; align-items: center; }
+.s01 .tree { display: flex; align-items: flex-start; width: 100%; }
+.s01 .tree-root { position: relative; padding: 5px 16px 0 0; }
+.s01 .tree-root::after { content: ""; position: absolute; top: 15px; right: 0; width: 16px; height: 1px; background: var(--ink); }
+.s01 .tree-rows { display: flex; flex-direction: column; gap: 9px; padding: 5px 0 5px 16px; border-left: 1px solid var(--ink); }
+.s01 .tree-row { position: relative; display: flex; align-items: center; gap: 6px; }
+.s01 .tree-row::before { content: ""; position: absolute; right: 100%; top: 50%; width: 16px; height: 1px; background: var(--ink); }
+.s01 .file {
+  padding: 3px 6px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-size: clamp(7px, 2.55cqw, 10px);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.s01 .file.main { background: var(--ink); color: var(--paper); }
+.s01 .file.acc { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.s01 .file-meta { font-size: clamp(5.5px, 1.85cqw, 7.5px); letter-spacing: .05em; color: var(--ink-3); }
+.s01 .branch { flex-wrap: wrap; }
+.s01 .sub-row {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 0 11px;
+  padding-left: 11px;
+  border-left: 1px solid var(--accent);
+}
+
+.s02 { display: flex; padding: 6%; }
+.s02 .spec { width: 100%; align-self: center; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.s02 .spec-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: clamp(4.5px, 1.7cqw, 6.5px);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.s02 .spec-row {
+  display: grid;
+  grid-template-columns: 1.55fr .95fr .5fr .6fr;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+  font-size: clamp(6.5px, 2.3cqw, 9.5px);
+  letter-spacing: .02em;
+}
+.s02 .spec-row.head {
+  padding: 4px 0;
+  border-top-color: var(--ink);
+  font-size: clamp(4.5px, 1.7cqw, 6.5px);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.s02 .spec-row span:nth-child(2),
+.s02 .spec-row span:nth-child(3) { font-variant-numeric: tabular-nums; }
+.s02 .spec-row.is-accent { color: var(--accent); border-top-color: var(--accent); }
+.s02 .spec-row.is-accent span:first-child::before { content: "■"; margin-right: 4px; font-size: .8em; }
+.s02 .spec-note {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 5px;
+  font-size: clamp(4.5px, 1.6cqw, 6px);
+  letter-spacing: .06em;
+  color: var(--ink-3);
+}
+
+.s03 { position: relative; }
+.s03 .glyph {
+  position: absolute;
+  left: 7%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--serif);
+  font-size: clamp(72px, 37cqw, 150px);
+  line-height: .8;
+  letter-spacing: -.07em;
+}
+.s03 .glyph .a { color: var(--accent); }
+.s03 .guide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--line);
+  font-size: clamp(4.5px, 1.7cqw, 6.5px);
+  letter-spacing: .1em;
+  color: var(--ink-3);
+}
+.s03 .guide i { position: absolute; right: 4%; top: -1.4em; font-style: normal; }
+.s03 .guide.base { border-top: 1px solid var(--accent); color: var(--accent); }
+.s03 .measure {
+  position: absolute;
+  left: 3.5%;
+  bottom: 5%;
+  font-size: clamp(4.5px, 1.7cqw, 6.5px);
+  letter-spacing: .1em;
+  color: var(--ink-3);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.s04 { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4%; padding: 4%; }
+.s04 .knob-unit { position: relative; width: 56%; aspect-ratio: 1; display: grid; place-items: center; }
+.s04 .ticks {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -90deg, var(--ink) 0 .7deg, transparent .7deg 15deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 82%, #000 82% 88%, transparent 88%);
+  mask: radial-gradient(circle closest-side, transparent 0 82%, #000 82% 88%, transparent 88%);
+  opacity: .55;
+}
+.s04 .knob {
+  position: relative;
+  overflow: hidden;
+  width: 80%;
+  aspect-ratio: 1;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255,255,255,.16), transparent 44%),
+    radial-gradient(circle at 62% 78%, rgba(0,0,0,.5), transparent 62%),
+    #222221;
+  border-color: #45433f;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -2px 5px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.5);
+  cursor: grab;
+  touch-action: none;
+}
+.s04 .knob:active { cursor: grabbing; }
+.s04 .knob:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.s04 .knob-rotor {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: rotate(var(--turn, 105deg));
+  transition: transform .18s var(--ease);
+  background: repeating-conic-gradient(from 0deg, transparent 0 2.4deg, rgba(255,255,255,.11) 2.4deg 4deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 74%, #000 74% 100%);
+  mask: radial-gradient(circle closest-side, transparent 0 74%, #000 74% 100%);
+}
+.s04 .pointer {
+  position: absolute;
+  left: 50%;
+  top: 9%;
+  width: 1.5px;
+  height: 26%;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+.s04 .knob-readout { display: flex; align-items: baseline; gap: 8px; }
+.s04 .knob-readout strong {
+  font-size: clamp(18px, 8cqw, 34px);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.s04 .knob-readout span { font-size: clamp(4.5px, 1.7cqw, 6.5px); letter-spacing: .1em; color: var(--ink-3); }
+.s04 .led {
+  position: absolute;
+  right: 11%;
+  top: 15%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.s05 { background: var(--dark); }
+.s05 .wave-dim { stroke: var(--ink); opacity: .22; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0 9; }
+.s05 .wave-acc { stroke: var(--accent-bright); fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0 9; }
+.s05 text { fill: var(--ink); opacity: .72; font-family: var(--mono); font-size: 5.6px; letter-spacing: .12em; }
+.s05 .base { stroke: var(--ink); opacity: .18; stroke-dasharray: 2 4; }
+.s05 .tick { stroke: var(--ink); opacity: .28; }
+.s05 .frame { stroke: var(--ink); opacity: .14; fill: none; }
+
+.s06 { padding: 4% 5%; }
+.s06 .explode { position: relative; height: 100%; }
+.s06 .axis { position: absolute; left: 30%; top: 7%; bottom: 8%; border-left: 1px dashed var(--line); }
+.s06 .layer {
+  position: absolute;
+  left: 10%;
+  width: 44%;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper);
+}
+.s06 .layer::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  transform: translate(-50%, -50%);
+}
+.s06 .cap { top: 8%; height: 19%; }
+.s06 .dome { top: 40%; left: 15%; width: 34%; height: 14%; border-radius: 40% 40% 3px 3px; }
+.s06 .base { top: 68%; height: 15%; }
+.s06 .dome::after, .s06 .base::after { border-color: var(--accent); }
+.s06 .pin { position: absolute; bottom: -18%; width: 1px; height: 18%; background: var(--ink); }
+.s06 .pin.p1 { left: 25%; }
+.s06 .pin.p2 { left: 75%; }
+.s06 .pin::after { content: ""; position: absolute; bottom: 0; left: -3px; width: 7px; height: 1px; background: var(--ink); }
+.s06 .lbl {
+  position: absolute;
+  left: 61%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: clamp(4.5px, 1.8cqw, 6.5px);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.s06 .lbl::before { content: ""; width: 15px; border-top: 1px solid var(--ink); }
+.s06 .lbl b { font-weight: 400; color: var(--ink-3); }
+.s06 .lbl.l1 { top: 21%; }
+.s06 .lbl.l2 { top: 47%; }
+.s06 .lbl.l3 { top: 73%; color: var(--accent); }
+.s06 .lbl.l3::before { border-color: var(--accent); }
+.s06 .dim {
+  position: absolute;
+  left: 3%;
+  top: 8%;
+  bottom: 23%;
+  border-left: 1px solid var(--ink-3);
+  font-size: clamp(4.5px, 1.7cqw, 6px);
+  color: var(--ink-3);
+  letter-spacing: .08em;
+}
+.s06 .dim::before, .s06 .dim::after { content: ""; position: absolute; left: 0; width: 5px; border-top: 1px solid var(--ink-3); }
+.s06 .dim::before { top: 0; }
+.s06 .dim::after { bottom: 0; }
+.s06 .dim span { position: absolute; top: 50%; left: 5px; transform: translateY(-50%) rotate(-90deg); transform-origin: left center; white-space: nowrap; }
+
+.s07 { padding: 6% 6%; }
+.s07 .doc { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.s07 .doc-row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: clamp(6.5px, 2.55cqw, 10px);
+  line-height: 1.3;
+}
+.s07 .rail { position: relative; align-self: stretch; display: flex; align-items: center; justify-content: center; }
+.s07 .rail::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--line); }
+.s07 .node {
+  position: relative;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.s07 .node.filled { background: var(--ink); }
+.s07 .node.acc { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 3px var(--paper); }
+.s07 .hash { color: var(--ink-3); }
+.s07 .md-b { font-weight: 600; }
+.s07 .md-quote { color: var(--accent); }
+.s07 .ln { font-size: 6px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.s07 .accent-row { margin: 1px 0; border-top: 1px solid var(--accent); border-bottom: 1px solid var(--accent); }
+.s07 .accent-row .rail::before { border-color: var(--accent); }
+.s07 .blank { color: var(--ink-3); }
+
+.s08 .wire { fill: none; stroke: var(--ink); stroke-width: 1.1; }
+.s08 .comp { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.s08 .acc { fill: none; stroke: var(--accent); stroke-width: 1.7; }
+.s08 .dot { fill: var(--ink); }
+.s08 .dot-acc { fill: var(--accent); }
+.s08 .frame { fill: none; stroke: var(--line); }
+.s08 text { fill: var(--ink-2); font-family: var(--mono); font-size: 6.2px; letter-spacing: .08em; }
+.s08 .t-acc { fill: var(--accent); }
+.s08 .t-dim { fill: var(--ink-3); }
+
+.s09 { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.s09 .gauge { position: relative; width: 86%; aspect-ratio: 2 / 1; }
+.s09 .gauge-clip { position: absolute; inset: 0; overflow: hidden; }
+.s09 .dial { position: absolute; left: 0; bottom: 0; width: 100%; aspect-ratio: 1; transform: translateY(50%); }
+.s09 .ticks {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -90deg at 50% 50%, var(--ink) 0 .7deg, transparent .7deg 9deg);
+  -webkit-mask: radial-gradient(circle closest-side at 50% 50%, transparent 0 76%, #000 76% 80%, transparent 80%);
+  mask: radial-gradient(circle closest-side at 50% 50%, transparent 0 76%, #000 76% 80%, transparent 80%);
+  opacity: .6;
+}
+.s09 .arc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from -90deg at 50% 50%, var(--accent) 0 122.4deg, transparent 122.4deg 360deg);
+  -webkit-mask: radial-gradient(circle closest-side at 50% 50%, transparent 0 70%, #000 70% 73%, transparent 73%);
+  mask: radial-gradient(circle closest-side at 50% 50%, transparent 0 70%, #000 70% 73%, transparent 73%);
+}
+.s09 .needle {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 1.5px;
+  height: 37%;
+  background: var(--accent);
+  transform-origin: bottom center;
+  transform: translateX(-50%) rotate(32.4deg);
+  animation: needle-in 1s var(--ease) both;
+}
+.s09 .hub {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translate(-50%, 30%);
+}
+.s09 .scale { position: absolute; inset: 0; font-size: clamp(4.5px, 1.7cqw, 6.5px); color: var(--ink-3); letter-spacing: .06em; }
+.s09 .scale span { position: absolute; }
+.s09 .scale .n0 { left: 3%; bottom: 3%; }
+.s09 .scale .n25 { left: 15%; top: 26%; }
+.s09 .scale .n50 { left: 50%; top: 3%; transform: translateX(-50%); }
+.s09 .scale .n75 { right: 15%; top: 26%; }
+.s09 .scale .n100 { right: 3%; bottom: 3%; }
+.s09 .readout { display: flex; align-items: baseline; gap: 8px; }
+.s09 .readout strong { font-size: clamp(18px, 7.5cqw, 32px); font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.s09 .readout span { font-size: clamp(4.5px, 1.7cqw, 6.5px); letter-spacing: .1em; color: var(--ink-3); }
+
+.s10 { display: flex; flex-direction: column; justify-content: center; padding: 5% 6%; }
+.s10 .ascii-head { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); font-size: clamp(4.5px, 1.7cqw, 6.5px); letter-spacing: .1em; color: var(--ink-3); text-transform: uppercase; }
+.s10 .ascii-axis { display: flex; justify-content: space-between; padding: 4px 4.6ch 4px 8ch; font-size: clamp(4.5px, 1.7cqw, 6.5px); color: var(--ink-3); }
+.s10 .ascii {
+  margin: 0;
+  padding: 0 0 4px;
+  font-family: var(--mono);
+  font-size: clamp(6.5px, 2.75cqw, 10.5px);
+  line-height: 1.85;
+  white-space: pre;
+  overflow: hidden;
+}
+.s10 .ascii .ink { color: var(--ink); }
+.s10 .ascii .dim { color: var(--ink-3); }
+.s10 .ascii .acc { color: var(--accent); }
+.s10 .ascii-foot { display: flex; gap: 14px; padding-top: 5px; border-top: 1px solid var(--line); font-size: clamp(4.5px, 1.6cqw, 6px); letter-spacing: .08em; color: var(--ink-3); text-transform: uppercase; }
+.s10 .ascii-foot .a { color: var(--accent); }
+
+.s11 { display: flex; flex-direction: column; gap: 7px; padding: 5% 6%; }
+.s11 .modgrid { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(4, 1fr); gap: 3px; min-height: 0; }
+.s11 .cell { position: relative; border: 1px solid var(--line); background: var(--paper); }
+.s11 .cell::after { content: attr(data-k); position: absolute; left: 2px; bottom: 1px; font-size: clamp(3.5px, 1.2cqw, 5px); color: var(--ink-3); letter-spacing: .02em; }
+.s11 .v-ink { background: var(--ink); border-color: var(--ink); }
+.s11 .v-ink::after { color: var(--paper); opacity: .5; }
+.s11 .v-hatch { background: repeating-linear-gradient(45deg, var(--ink) 0 1px, transparent 1px 4px); }
+.s11 .v-dot { background: radial-gradient(circle at 50% 50%, var(--ink) 0 1.4px, transparent 1.6px); }
+.s11 .v-cross { background: linear-gradient(45deg, transparent 46%, var(--ink) 46% 54%, transparent 54%), linear-gradient(-45deg, transparent 46%, var(--ink) 46% 54%, transparent 54%); }
+.s11 .v-half { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
+.s11 .v-ring { background: radial-gradient(circle at 50% 50%, transparent 0 30%, var(--ink) 30% 38%, transparent 38%); }
+.s11 .v-bar { background: linear-gradient(0deg, var(--ink) 0 22%, transparent 22%); }
+.s11 .v-acc { background: var(--accent); border-color: var(--accent); }
+.s11 .v-acc::after { color: var(--paper); }
+.s11 .modcap { display: flex; justify-content: space-between; gap: 8px; font-size: clamp(4.5px, 1.6cqw, 6px); letter-spacing: .08em; color: var(--ink-3); text-transform: uppercase; }
+
+.s12 .plate { stroke: var(--ink); stroke-width: 1; }
+.s12 .plate-top { fill: var(--paper); }
+.s12 .plate-side { fill: var(--paper-2); }
+.s12 .plate-acc { stroke: var(--accent); stroke-width: 1.4; }
+.s12 .hole { fill: var(--paper); stroke: var(--ink); }
+.s12 .hole-acc { fill: var(--accent); stroke: var(--accent); }
+.s12 .iso-axis { stroke: var(--ink-3); stroke-dasharray: 2 3; }
+.s12 .lead { stroke: var(--ink-3); }
+.s12 text { fill: var(--ink-2); font-family: var(--mono); font-size: 6.2px; letter-spacing: .08em; }
+.s12 .t-acc { fill: var(--accent); }
+.s12 .t-dim { fill: var(--ink-3); }
+
+.s13 { display: flex; align-items: center; padding: 5% 6%; }
+.s13 .ladder { width: 100%; }
+.s13 .rung {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.s13 .rung:first-child { border-top: 1px solid var(--ink); }
+.s13 .rung:last-child { border-bottom: 1px solid var(--ink); }
+.s13 .rung-sample { display: block; }
+.s13 .rung-name { font-size: clamp(5.5px, 1.9cqw, 7.5px); letter-spacing: .1em; color: var(--ink-3); text-transform: uppercase; }
+.s13 .rung-sample { font-family: var(--sans); font-weight: 500; letter-spacing: -.03em; line-height: .9; white-space: nowrap; overflow: hidden; }
+.s13 .rung-val { font-size: clamp(5.5px, 1.9cqw, 7.5px); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.s13 .rung.is-accent { border-bottom-color: var(--accent); }
+.s13 .rung.is-accent .rung-name, .s13 .rung.is-accent .rung-val { color: var(--accent); }
+
+.s14 { padding: 0; }
+.s14 .halftone { width: 100%; height: 100%; }
+.s14 .ht-hair { stroke: var(--line); stroke-dasharray: 2 4; }
+.s14 .ht-cap { position: absolute; left: 6%; bottom: 5%; font-size: clamp(4.5px, 1.6cqw, 6px); letter-spacing: .1em; color: var(--ink-3); text-transform: uppercase; }
+.s14 .ht-cap b { color: var(--accent); font-weight: 400; }
+
+.s15 { padding: 5%; display: flex; }
+.s15 .term { width: 100%; align-self: center; border: 1px solid #33322f; background: var(--dark-2); }
+.s15 .term-bar { display: flex; align-items: center; gap: 8px; padding: 5px 7px; border-bottom: 1px solid #2a2a28; font-size: clamp(4.5px, 1.6cqw, 6px); letter-spacing: .08em; color: #a9a69f; text-transform: uppercase; }
+.s15 .dots { display: flex; gap: 3px; }
+.s15 .dots i { width: 4px; height: 4px; border: 1px solid #a9a69f; border-radius: 50%; }
+.s15 .term-bar span:nth-child(2) { color: var(--ink); }
+.s15 .term-bar span:last-child { margin-left: auto; }
+.s15 .term-body { padding: 7px 8px 9px; font-size: clamp(6px, 2.5cqw, 9.5px); line-height: 1.7; }
+.s15 .code-line { display: grid; grid-template-columns: 2.4ch 1fr; gap: 6px; white-space: pre; }
+.s15 .ln { color: #6f6c64; font-variant-numeric: tabular-nums; }
+.s15 .sel { color: var(--ink); }
+.s15 .prop { color: #bdb9b0; }
+.s15 .val { color: var(--ink); }
+.s15 .punc { color: #8f8c85; }
+.s15 .com { color: #8f8c85; }
+.s15 .line-acc .val { color: var(--accent); }
+.s15 .prompt { color: var(--accent); }
+.s15 .cursor { display: inline-block; width: .65em; height: 1.1em; background: var(--ink); vertical-align: -.18em; animation: blink 1.1s steps(1) infinite; }
+.s15 .term-foot { display: flex; justify-content: space-between; padding: 3px 7px; border-top: 1px solid #2a2a28; font-size: clamp(4px, 1.5cqw, 5.5px); letter-spacing: .08em; color: #8f8c85; text-transform: uppercase; }
+
+.s16 { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 6%; }
+.s16 .cutline { position: absolute; inset: 8%; border: 1px dashed rgba(244,243,241,.22); pointer-events: none; }
+.s16 .label-main {
+  position: relative;
+  width: 72%;
+  padding: 7px 8px 6px;
+  border: 1px solid #111110;
+  background: #f4f3f1;
+  color: #111110;
+  box-shadow: 2px 2px 0 rgba(0,0,0,.55);
+  transform: rotate(-3deg);
+  font-size: clamp(4.5px, 1.7cqw, 6.5px);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.s16 .label-top, .s16 .label-bottom { display: flex; justify-content: space-between; gap: 6px; color: #4a473c; }
+.s16 .label-mid { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0 3px; }
+.s16 .label-mid strong { font-family: var(--sans); font-size: clamp(13px, 5.5cqw, 22px); font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+.s16 .label-sq { width: clamp(10px, 4cqw, 16px); height: clamp(10px, 4cqw, 16px); background: var(--accent); }
+.s16 .barcode {
+  height: clamp(12px, 5cqw, 20px);
+  margin: 3px 0 4px;
+  background: repeating-linear-gradient(90deg,
+    #111110 0 1px, transparent 1px 3px,
+    #111110 3px 5px, transparent 5px 6px,
+    #111110 6px 7px, transparent 7px 10px,
+    #111110 10px 12px, transparent 12px 13px,
+    #111110 13px 14px, transparent 14px 17px);
+}
+.s16 .label-sub {
+  padding: 4px 6px;
+  background: var(--accent);
+  color: #111110;
+  font-size: clamp(4.5px, 1.7cqw, 6.5px);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transform: rotate(2deg);
+}
+.s16 .stamp {
+  position: absolute;
+  right: 9%;
+  top: 12%;
+  width: clamp(26px, 11cqw, 40px);
+  height: clamp(26px, 11cqw, 40px);
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: clamp(5px, 2cqw, 8px);
+  letter-spacing: .08em;
+  transform: rotate(8deg);
+}
+
+.s17 .ring { fill: none; stroke: var(--line); stroke-dasharray: 2 4; }
+.s17 .spoke { stroke: var(--ink); stroke-width: .8; }
+.s17 .spoke-acc { stroke: var(--accent); stroke-width: 1.6; }
+.s17 .node { fill: var(--ink); }
+.s17 .node-acc { fill: var(--accent); }
+.s17 .core { fill: var(--ink); }
+.s17 text { fill: var(--ink-2); font-family: var(--mono); font-size: 6.2px; letter-spacing: .1em; }
+.s17 .core-text { fill: var(--paper); font-size: 5.4px; letter-spacing: .04em; }
+.s17 .t-acc { fill: var(--accent); }
+.s17 .cap { fill: var(--ink-3); font-size: 5px; }
+
+.s18 { position: relative; }
+.s18 .crop { position: absolute; width: 7%; height: 9%; }
+.s18 .crop.tl { left: 7%; top: 9%; border-left: 1px solid var(--ink); border-top: 1px solid var(--ink); }
+.s18 .crop.tr { right: 7%; top: 9%; border-right: 1px solid var(--ink); border-top: 1px solid var(--ink); }
+.s18 .crop.bl { left: 7%; bottom: 9%; border-left: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.s18 .crop.br { right: 7%; bottom: 9%; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.s18 .trim { position: absolute; inset: 17% 14%; border: 1px dashed var(--line); }
+.s18 .cross { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; transform: translate(-50%, -50%); }
+.s18 .cross::before, .s18 .cross::after { content: ""; position: absolute; background: var(--ink); }
+.s18 .cross::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.s18 .cross::after { top: 50%; left: 0; right: 0; height: 1px; }
+.s18 .cross i { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; border: 1px solid var(--accent); border-radius: 50%; transform: translate(-50%, -50%); background: var(--paper); }
+.s18 .meta { position: absolute; font-size: clamp(4.5px, 1.6cqw, 6px); line-height: 1.6; letter-spacing: .08em; color: var(--ink-3); text-transform: uppercase; }
+.s18 .meta.left { left: 14%; top: 23%; }
+.s18 .meta.right { right: 14%; bottom: 23%; text-align: right; }
+.s18 .colorbar { position: absolute; left: 50%; bottom: 16%; transform: translateX(-50%); display: flex; border: 1px solid var(--ink); }
+.s18 .colorbar i { width: clamp(12px, 5cqw, 20px); height: clamp(5px, 2cqw, 8px); }
+.s18 .colorbar i:nth-child(1) { background: var(--ink-2); }
+.s18 .colorbar i:nth-child(2) { background: var(--ink-3); }
+.s18 .colorbar i:nth-child(3) { background: var(--ink); }
+.s18 .colorbar i:nth-child(4) { background: var(--accent); }
+
+.s19 { display: flex; align-items: center; padding: 7%; }
+.s19 .poem { position: relative; padding-left: 9%; }
+.s19 .poem::before { content: ""; position: absolute; left: 0; top: 4%; bottom: 6%; border-left: 1px solid var(--line); }
+.s19 .poem p { margin: 0; font-family: var(--serif); line-height: 1; letter-spacing: -.02em; }
+.s19 .l1 { font-size: clamp(16px, 7.5cqw, 32px); color: var(--ink); }
+.s19 .l2 { margin-top: 2%; margin-left: 12%; font-size: clamp(13px, 6cqw, 26px); color: var(--ink-2); font-style: italic; }
+.s19 .l3 { margin-top: 2%; margin-left: 24%; font-size: clamp(10px, 5cqw, 20px); color: var(--ink-3); }
+.s19 .l4 { margin-top: 5%; font-size: clamp(18px, 9cqw, 38px); color: var(--accent); font-style: italic; }
+.s19 .poem-note {
+  position: absolute;
+  right: 0;
+  bottom: -12%;
+  font-family: var(--mono);
+  font-size: clamp(4.5px, 1.6cqw, 6px);
+  letter-spacing: .1em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+
+.s20 { display: flex; align-items: center; justify-content: center; padding: 6%; }
+.s20 .mark-frame {
+  position: relative;
+  width: 86%;
+  aspect-ratio: 1.45;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 7%;
+  border: 1px solid var(--ink);
+}
+.s20 .mark-frame::before, .s20 .mark-frame::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--accent);
+}
+.s20 .mark-frame::before { left: -4px; top: -4px; border-right: 0; border-bottom: 0; }
+.s20 .mark-frame::after { right: -4px; bottom: -4px; border-left: 0; border-top: 0; }
+.s20 .mark-top, .s20 .mark-bottom { display: flex; justify-content: space-between; gap: 8px; font-size: clamp(4.5px, 1.7cqw, 6.5px); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.s20 .mark-bottom { color: var(--ink-2); }
+.s20 .mark-glyph { position: relative; display: flex; align-items: flex-end; gap: 2%; font-family: var(--sans); font-size: clamp(56px, 30cqw, 120px); font-weight: 500; line-height: .68; letter-spacing: -.09em; }
+.s20 .mark-sq { width: clamp(6px, 2.5cqw, 10px); height: clamp(6px, 2.5cqw, 10px); margin-bottom: 4%; background: var(--accent); }
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  font-size: 8px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+@keyframes tile-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes needle-in {
+  from { transform: translateX(-50%) rotate(-90deg); }
+  to { transform: translateX(-50%) rotate(32.4deg); }
+}
+@keyframes blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+@media (max-width: 860px) {
+  .page { padding: 20px 16px 12px; }
+  .mast { grid-template-columns: 1fr; gap: 24px; align-items: start; }
+  .mast h1 { max-width: 18ch; }
+  .mast-meta { max-width: 420px; }
+  .toolbar { flex-direction: column; gap: 5px; }
+  .foot { flex-direction: column; gap: 5px; }
+}
+@media (max-width: 460px) {
+  .lab { grid-template-columns: 1fr; }
+  .tile-tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile { animation: none; }
+  .s09 .needle { animation: none; }
+  .s15 .cursor { animation: none; }
+  .s04 .knob-rotor { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="mast">
+    <div class="mast-copy">
+      <div class="eyebrow"><span class="eyebrow-dot"></span>STYLE LAB <span class="sep">/</span> VOL. 01 <span class="sep">/</span> 20 STUDIES</div>
+      <h1>Twenty studies for a look that’s <em>yours.</em></h1>
+      <p class="lede">Dark surface, light type, one accent. Structure borrowed from markdown graphs and hardware spec sheets, pushed somewhere new. Rate what feels like you.</p>
+    </div>
+    <aside class="mast-meta">
+      <div class="meta-row"><span>Source</span><span>MD graph / Spec-01</span></div>
+      <div class="meta-row"><span>Accent</span><span class="meta-accent"><i></i>Signal 01</span></div>
+      <div class="meta-row"><span>Set</span><span>20 studies</span></div>
+      <div class="meta-row"><span>Date</span><span>09 Dec 2026</span></div>
+      <div class="meta-row"><span>Rated</span><span id="ratedCount">00 / 20</span></div>
+      <button id="copyRatings" class="copy-btn" type="button" disabled>Copy ratings</button>
+    </aside>
+  </header>
+
+  <div class="toolbar">
+    <span>20 studies / one accent / no copies</span>
+    <span class="hint">1 anti-pattern · 5 perfect · click again to clear</span>
+  </div>
+
+  <main class="lab" id="lab">
+
+    <article class="tile" data-index="01" style="--i:0">
+      <header class="tile-head">
+        <span class="tile-num">01</span>
+        <h2 class="tile-name">Node Map</h2>
+        <span class="tile-tag">Text / Graph</span>
+        <div class="rate" role="group" aria-label="Rate study 01 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s01">
+        <div class="tree">
+          <div class="tree-root">
+            <span class="file main">index.md</span>
+            <span class="file-meta">ROOT / 04</span>
+          </div>
+          <div class="tree-rows">
+            <div class="tree-row"><span class="file">type.md</span><span class="file-meta">2.1K</span></div>
+            <div class="tree-row"><span class="file">color.md</span><span class="file-meta">1.4K</span></div>
+            <div class="tree-row"><span class="file">grid.md</span><span class="file-meta">0.9K</span></div>
+            <div class="tree-row branch">
+              <span class="file acc">voice.md</span><span class="file-meta">1.8K</span>
+              <div class="sub-row"><span class="file">accent.css</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <footer class="tile-foot"><span>Borrows file-tree structure</span><span>Pushes type-as-node</span></footer>
+    </article>
+
+    <article class="tile" data-index="02" style="--i:1">
+      <header class="tile-head">
+        <span class="tile-num">02</span>
+        <h2 class="tile-name">Datasheet</h2>
+        <span class="tile-tag">Spec / Table</span>
+        <div class="rate" role="group" aria-label="Rate study 02 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s02">
+        <div class="spec">
+          <div class="spec-title"><span>Style / Datasheet</span><span>Rev. 01</span></div>
+          <div class="spec-row head"><span>Parameter</span><span>Nominal</span><span>Tol</span><span>Unit</span></div>
+          <div class="spec-row"><span>surface</span><span>#191918</span><span>±0</span><span>hex</span></div>
+          <div class="spec-row"><span>content</span><span>#F4F3F1</span><span>±0</span><span>hex</span></div>
+          <div class="spec-row"><span>line</span><span>#363531</span><span>±0</span><span>hex</span></div>
+          <div class="spec-row is-accent"><span>accent</span><span>SIGNAL-01</span><span>±0</span><span>oklch</span></div>
+          <div class="spec-row"><span>type</span><span>MONO / 10</span><span>±0</span><span>px</span></div>
+          <div class="spec-row"><span>grid</span><span>22</span><span>±0</span><span>px</span></div>
+          <div class="spec-row"><span>radius</span><span>2</span><span>±0</span><span>px</span></div>
+          <div class="spec-row"><span>weight</span><span>500</span><span>±25</span><span>—</span></div>
+          <div class="spec-row"><span>tracking</span><span>-0.01</span><span>±0</span><span>em</span></div>
+          <div class="spec-note"><span>All values nominal at 20°C</span><span>Sheet 1 / 1</span></div>
+        </div>
+      </div>
+      <footer class="tile-foot"><span>Borrows spec-sheet rules</span><span>Pushes color as a row</span></footer>
+    </article>
+
+    <article class="tile" data-index="03" style="--i:2">
+      <header class="tile-head">
+        <span class="tile-num">03</span>
+        <h2 class="tile-name">Glyph Anatomy</h2>
+        <span class="tile-tag">Type / Anatomy</span>
+        <div class="rate" role="group" aria-label="Rate study 03 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s03">
+        <span class="glyph">A<span class="a">a</span></span>
+        <span class="guide" style="top: 33%"><i>CAP</i></span>
+        <span class="guide" style="top: 44%"><i>X-HEIGHT</i></span>
+        <span class="guide base" style="top: 67.5%"><i>BASELINE</i></span>
+        <span class="guide" style="top: 84%"><i>DESC</i></span>
+        <span class="measure">SCALE 72 / 96</span>
+      </div>
+      <footer class="tile-foot"><span>Borrows technical annotation</span><span>Pushes serif vs mono</span></footer>
+    </article>
+
+    <article class="tile" data-index="04" style="--i:3">
+      <header class="tile-head">
+        <span class="tile-num">04</span>
+        <h2 class="tile-name">Detent Knob</h2>
+        <span class="tile-tag">Hardware / Control</span>
+        <div class="rate" role="group" aria-label="Rate study 04 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s04">
+        <span class="led"></span>
+        <div class="knob-unit">
+          <div class="ticks"></div>
+          <div class="knob" id="knob" tabindex="0" role="slider" aria-label="Knob detent" aria-valuemin="0" aria-valuemax="23" aria-valuenow="7">
+            <div class="knob-rotor"><span class="pointer"></span></div>
+          </div>
+        </div>
+        <div class="knob-readout"><strong id="knobVal">07</strong><span>DETENT / 24</span></div>
+      </div>
+      <footer class="tile-foot"><span>Borrows physical detents</span><span>Pushes live control</span></footer>
+    </article>
+
+    <article class="tile" data-index="05" style="--i:4">
+      <header class="tile-head">
+        <span class="tile-num">05</span>
+        <h2 class="tile-name">Dot Matrix</h2>
+        <span class="tile-tag">Display / Signal</span>
+        <div class="rate" role="group" aria-label="Rate study 05 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s05 dark">
+        <svg viewBox="0 0 320 180" aria-label="Dotted waveform display">
+          <defs>
+            <pattern id="s05dots" width="9" height="9" patternUnits="userSpaceOnUse">
+              <circle cx="4.5" cy="4.5" r=".9" fill="var(--ink)" opacity=".17"/>
+            </pattern>
+            <clipPath id="s05clip"><rect x="126" y="0" width="86" height="180"/></clipPath>
+          </defs>
+          <rect width="320" height="180" fill="url(#s05dots)"/>
+          <rect x="12" y="12" width="296" height="134" class="frame"/>
+          <line x1="12" y1="112" x2="308" y2="112" class="base"/>
+          <line x1="12" y1="128" x2="308" y2="128" class="tick" opacity=".14"/>
+          <path class="wave-dim" d="M16 118 C44 118 44 62 72 62 S100 118 128 118 S156 40 184 40 S212 112 240 112 S268 72 304 72"/>
+          <path class="wave-acc" clip-path="url(#s05clip)" d="M16 118 C44 118 44 62 72 62 S100 118 128 118 S156 40 184 40 S212 112 240 112 S268 72 304 72"/>
+          <text x="16" y="158">CH1 · 500 MV</text>
+          <text x="304" y="158" text-anchor="end">T+0.04 S</text>
+          <text x="16" y="26">SIGNAL / 05</text>
+        </svg>
+      </div>
+      <footer class="tile-foot"><span>Borrows LCD grid</span><span>Pushes dotted waveform</span></footer>
+    </article>
+
+    <article class="tile" data-index="06" style="--i:5">
+      <header class="tile-head">
+        <span class="tile-num">06</span>
+        <h2 class="tile-name">Exploded Key</h2>
+        <span class="tile-tag">Form / Exploded</span>
+        <div class="rate" role="group" aria-label="Rate study 06 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s06">
+        <div class="explode">
+          <span class="axis"></span>
+          <div class="dim"><span>4.0 MM</span></div>
+          <div class="layer cap"></div>
+          <div class="layer dome"></div>
+          <div class="layer base"><span class="pin p1"></span><span class="pin p2"></span></div>
+          <span class="lbl l1">Cap <b>ABS</b></span>
+          <span class="lbl l2">Dome <b>Rubber</b></span>
+          <span class="lbl l3">Contact <b>Gold</b></span>
+        </div>
+      </div>
+      <footer class="tile-foot"><span>Borrows hardware layers</span><span>Pushes exploded type</span></footer>
+    </article>
+
+    <article class="tile" data-index="07" style="--i:6">
+      <header class="tile-head">
+        <span class="tile-num">07</span>
+        <h2 class="tile-name">Doc Graph</h2>
+        <span class="tile-tag">Doc / Graph</span>
+        <div class="rate" role="group" aria-label="Rate study 07 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s07">
+        <div class="doc">
+          <div class="doc-row"><span class="rail"><i class="node filled"></i></span><span class="md-b"><span class="hash">#</span> field notes</span><span class="ln">01</span></div>
+          <div class="doc-row"><span class="rail"><i class="node"></i></span><span><span class="hash">-</span> paper is warm</span><span class="ln">02</span></div>
+          <div class="doc-row"><span class="rail"><i class="node"></i></span><span><span class="hash">-</span> ink is soft</span><span class="ln">03</span></div>
+          <div class="doc-row"><span class="rail"><i class="node"></i></span><span><span class="hash">-</span> grid is quiet</span><span class="ln">04</span></div>
+          <div class="doc-row"><span class="rail"><i class="node"></i></span><span><span class="hash">```</span><span class="blank"> accent: signal-01</span></span><span class="ln">05</span></div>
+          <div class="doc-row accent-row"><span class="rail"><i class="node acc"></i></span><span class="md-quote">> one accent, used well.</span><span class="ln">06</span></div>
+          <div class="doc-row"><span class="rail"><i class="node"></i></span><span class="blank">## end / 07</span><span class="ln">07</span></div>
+        </div>
+      </div>
+      <footer class="tile-foot"><span>Borrows markdown blocks</span><span>Pushes marginal graph</span></footer>
+    </article>
+
+    <article class="tile" data-index="08" style="--i:7">
+      <header class="tile-head">
+        <span class="tile-num">08</span>
+        <h2 class="tile-name">Schematic</h2>
+        <span class="tile-tag">Line / Circuit</span>
+        <div class="rate" role="group" aria-label="Rate study 08 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s08">
+        <svg viewBox="0 0 320 180" aria-label="Circuit schematic">
+          <defs>
+            <pattern id="s08grid" width="10" height="10" patternUnits="userSpaceOnUse">
+              <path d="M10 0H0V10" fill="none" stroke="#2e2d2a" stroke-width=".5"/>
+            </pattern>
+          </defs>
+          <rect width="320" height="180" fill="url(#s08grid)"/>
+          <rect x="10" y="10" width="300" height="150" class="frame"/>
+          <path class="wire" d="M44 50 H100"/>
+          <path class="wire" d="M140 50 H180"/>
+          <path class="wire" d="M44 50 V86"/>
+          <path class="wire" d="M44 94 V130"/>
+          <path class="wire" d="M44 130 H110"/>
+          <path class="wire" d="M110 130 H180"/>
+          <path class="wire" d="M180 50 V86"/>
+          <path class="wire" d="M180 94 V130"/>
+          <path class="wire" d="M180 50 H240"/>
+          <path class="wire" d="M180 130 H240"/>
+          <path class="wire" d="M240 50 V78"/>
+          <path class="acc" d="M180 50 H240 V78"/>
+          <path class="comp" d="M100 50 l5 -7 l10 14 l10 -14 l10 14 l5 -7"/>
+          <path class="comp" d="M168 86 H192"/>
+          <path class="comp" d="M168 94 H192"/>
+          <path class="acc" d="M240 78 q12 6 0 12 q12 6 0 12"/>
+          <path class="acc" d="M240 102 V130 H180"/>
+          <path class="comp" d="M32 86 H56"/>
+          <path class="comp" d="M38 94 H50"/>
+          <path class="wire" d="M110 130 V146"/>
+          <path class="comp" d="M98 146 H122 M102 150 H118 M106 154 H114"/>
+          <circle class="dot" cx="180" cy="50" r="2"/>
+          <circle class="dot" cx="180" cy="130" r="2"/>
+          <circle class="dot-acc" cx="240" cy="50" r="2"/>
+          <circle class="dot-acc" cx="240" cy="130" r="2"/>
+          <text x="60" y="80">V1 / 9V</text>
+          <text x="104" y="36">R1 10K</text>
+          <text x="198" y="88">C1 4µ7</text>
+          <text x="254" y="92" class="t-acc">L1 2mH</text>
+          <text x="128" y="150" class="t-dim">GND</text>
+          <text x="252" y="64" class="t-acc">PATH B</text>
+          <text x="16" y="172" class="t-dim">FIG. 08 / SIGNAL PATH</text>
+          <text x="304" y="172" text-anchor="end" class="t-dim">SCALE 1:1</text>
+        </svg>
+      </div>
+      <footer class="tile-foot"><span>Borrows circuit line-work</span><span>Pushes one live trace</span></footer>
+    </article>
+
+    <article class="tile" data-index="09" style="--i:8">
+      <header class="tile-head">
+        <span class="tile-num">09</span>
+        <h2 class="tile-name">Gauge</h2>
+        <span class="tile-tag">Instrument / Arc</span>
+        <div class="rate" role="group" aria-label="Rate study 09 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s09">
+        <div class="gauge">
+          <div class="gauge-clip">
+            <div class="dial">
+              <div class="ticks"></div>
+              <div class="arc"></div>
+              <div class="needle"></div>
+            </div>
+          </div>
+          <div class="hub"></div>
+          <div class="scale"><span class="n0">0</span><span class="n25">25</span><span class="n50">50</span><span class="n75">75</span><span class="n100">100</span></div>
+        </div>
+        <div class="readout"><strong>68</strong><span>OUTPUT / %</span></div>
+      </div>
+      <footer class="tile-foot"><span>Borrows analog dial</span><span>Pushes flat typography</span></footer>
+    </article>
+
+    <article class="tile" data-index="10" style="--i:9">
+      <header class="tile-head">
+        <span class="tile-num">10</span>
+        <h2 class="tile-name">ASCII Index</h2>
+        <span class="tile-tag">Data / ASCII</span>
+        <div class="rate" role="group" aria-label="Rate study 10 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s10">
+        <div class="ascii-head"><span>Style index</span><span>5 axes / 100</span></div>
+        <div class="ascii-axis"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+        <pre class="ascii">type    <span class="ink">████████████████████</span><span class="dim">░░░░░░░░</span>  72
+grid    <span class="ink">███████████████</span><span class="dim">░░░░░░░░░░░░░</span>  54
+color   <span class="ink">█████████</span><span class="dim">░░░░░░░░░░░░░░░░░░░</span>  31
+motion  <span class="ink">█████████████</span><span class="dim">░░░░░░░░░░░░░░░</span>  48
+voice   <span class="acc">████████████████████████████</span> 100</pre>
+        <div class="ascii-foot"><span>■ Content</span><span class="a">■ Accent</span><span>░ Headroom</span></div>
+      </div>
+      <footer class="tile-foot"><span>Borrows terminal output</span><span>Pushes block-char data</span></footer>
+    </article>
+
+    <article class="tile" data-index="11" style="--i:10">
+      <header class="tile-head">
+        <span class="tile-num">11</span>
+        <h2 class="tile-name">Module Field</h2>
+        <span class="tile-tag">Grid / Modules</span>
+        <div class="rate" role="group" aria-label="Rate study 11 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s11">
+        <div class="modgrid">
+          <div class="cell" data-k="A1"></div>
+          <div class="cell v-hatch" data-k="A2"></div>
+          <div class="cell" data-k="A3"></div>
+          <div class="cell v-dot" data-k="A4"></div>
+          <div class="cell" data-k="A5"></div>
+          <div class="cell v-ink" data-k="A6"></div>
+          <div class="cell v-ink" data-k="B1"></div>
+          <div class="cell" data-k="B2"></div>
+          <div class="cell v-cross" data-k="B3"></div>
+          <div class="cell" data-k="B4"></div>
+          <div class="cell v-half" data-k="B5"></div>
+          <div class="cell" data-k="B6"></div>
+          <div class="cell" data-k="C1"></div>
+          <div class="cell v-ring" data-k="C2"></div>
+          <div class="cell" data-k="C3"></div>
+          <div class="cell v-acc" data-k="C4"></div>
+          <div class="cell" data-k="C5"></div>
+          <div class="cell v-hatch" data-k="C6"></div>
+          <div class="cell v-bar" data-k="D1"></div>
+          <div class="cell" data-k="D2"></div>
+          <div class="cell v-dot" data-k="D3"></div>
+          <div class="cell" data-k="D4"></div>
+          <div class="cell v-ink" data-k="D5"></div>
+          <div class="cell" data-k="D6"></div>
+        </div>
+        <div class="modcap"><span>6 × 4 / unit 08</span><span>Fill key: ink / hatch / accent</span></div>
+      </div>
+      <footer class="tile-foot"><span>Borrows modular grid</span><span>Pushes fill rhythm</span></footer>
+    </article>
+
+    <article class="tile" data-index="12" style="--i:11">
+      <header class="tile-head">
+        <span class="tile-num">12</span>
+        <h2 class="tile-name">Iso Stack</h2>
+        <span class="tile-tag">Form / Iso</span>
+        <div class="rate" role="group" aria-label="Rate study 12 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s12">
+        <svg viewBox="0 0 320 180" aria-label="Isometric stack of plates">
+          <line class="iso-axis" x1="150" y1="18" x2="150" y2="172"/>
+          <g>
+            <polygon class="plate plate-top" points="150,92 230,132 150,172 70,132"/>
+            <polygon class="plate plate-side" points="70,132 150,172 150,178 70,138"/>
+            <polygon class="plate plate-side" points="230,132 150,172 150,178 230,138"/>
+            <ellipse class="hole" cx="150" cy="132" rx="9" ry="4.5"/>
+          </g>
+          <g>
+            <polygon class="plate plate-top" points="150,68 230,108 150,148 70,108"/>
+            <polygon class="plate plate-side" points="70,108 150,148 150,154 70,114"/>
+            <polygon class="plate plate-side" points="230,108 150,148 150,154 230,114"/>
+            <ellipse class="hole" cx="150" cy="108" rx="9" ry="4.5"/>
+          </g>
+          <g>
+            <polygon class="plate plate-top" points="150,44 230,84 150,124 70,84"/>
+            <polygon class="plate plate-side" points="70,84 150,124 150,130 70,90"/>
+            <polygon class="plate plate-side" points="230,84 150,124 150,130 230,90"/>
+            <ellipse class="hole" cx="150" cy="84" rx="9" ry="4.5"/>
+          </g>
+          <g>
+            <polygon class="plate plate-top plate-acc" points="150,20 230,60 150,100 70,60"/>
+            <polygon class="plate plate-side" points="70,60 150,100 150,106 70,66"/>
+            <polygon class="plate plate-side" points="230,60 150,100 150,106 230,66"/>
+            <ellipse class="hole hole-acc" cx="150" cy="60" rx="9" ry="4.5"/>
+          </g>
+          <line class="lead" x1="232" y1="54" x2="248" y2="54"/>
+          <line class="lead" x1="232" y1="78" x2="248" y2="78"/>
+          <line class="lead" x1="232" y1="102" x2="248" y2="102"/>
+          <line class="lead" x1="232" y1="126" x2="248" y2="126"/>
+          <text x="252" y="56" class="t-acc">L3 / ACCENT</text>
+          <text x="252" y="80">L2 / TYPE</text>
+          <text x="252" y="104">L1 / GRID</text>
+          <text x="252" y="128" class="t-dim">L0 / SURFACE</text>
+          <text x="16" y="172" class="t-dim">PLATE / 04</text>
+        </svg>
+      </div>
+      <footer class="tile-foot"><span>Borrows stacked plates</span><span>Pushes isometric type</span></footer>
+    </article>
+
+    <article class="tile" data-index="13" style="--i:12">
+      <header class="tile-head">
+        <span class="tile-num">13</span>
+        <h2 class="tile-name">Type Ladder</h2>
+        <span class="tile-tag">Type / Scale</span>
+        <div class="rate" role="group" aria-label="Rate study 13 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s13">
+        <div class="ladder">
+          <div class="rung"><span class="rung-name">Display</span><span class="rung-sample" style="font-size: 12cqw">Aa</span><span class="rung-val">64 / 60</span></div>
+          <div class="rung"><span class="rung-name">Title</span><span class="rung-sample" style="font-size: 8cqw">Aa</span><span class="rung-val">40 / 44</span></div>
+          <div class="rung"><span class="rung-name">Heading</span><span class="rung-sample" style="font-size: 5.6cqw">Aa</span><span class="rung-val">24 / 30</span></div>
+          <div class="rung is-accent"><span class="rung-name">Body</span><span class="rung-sample" style="font-size: 4cqw">Aa</span><span class="rung-val">16 / 24</span></div>
+          <div class="rung"><span class="rung-name">Caption</span><span class="rung-sample" style="font-size: 3cqw">Aa</span><span class="rung-val">11 / 16</span></div>
+          <div class="rung"><span class="rung-name">Label</span><span class="rung-sample" style="font-size: 2.2cqw">Aa</span><span class="rung-val">08 / 12</span></div>
+        </div>
+      </div>
+      <footer class="tile-foot"><span>Borrows type specimen</span><span>Pushes scale as ladder</span></footer>
+    </article>
+
+    <article class="tile" data-index="14" style="--i:13">
+      <header class="tile-head">
+        <span class="tile-num">14</span>
+        <h2 class="tile-name">Halftone</h2>
+        <span class="tile-tag">Texture / Dots</span>
+        <div class="rate" role="group" aria-label="Rate study 14 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s14">
+        <svg class="halftone" viewBox="0 0 320 200" aria-label="Halftone dot field">
+          <line class="ht-hair" x1="160" y1="0" x2="160" y2="200"/>
+          <line class="ht-hair" x1="0" y1="100" x2="320" y2="100"/>
+          <g id="halftoneDots"></g>
+        </svg>
+        <span class="ht-cap">Field / 14 · <b>Accent ring</b></span>
+      </div>
+      <footer class="tile-foot"><span>Borrows print texture</span><span>Pushes dot field</span></footer>
+    </article>
+
+    <article class="tile" data-index="15" style="--i:14">
+      <header class="tile-head">
+        <span class="tile-num">15</span>
+        <h2 class="tile-name">Terminal</h2>
+        <span class="tile-tag">Code / Tokens</span>
+        <div class="rate" role="group" aria-label="Rate study 15 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s15 dark">
+        <div class="term">
+          <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><span>tokens.css</span><span>UTF-8</span></div>
+          <div class="term-body">
+            <div class="code-line"><span class="ln">01</span><span><span class="sel">:root</span> <span class="punc">{</span></span></div>
+            <div class="code-line"><span class="ln">02</span><span>  <span class="prop">--bg</span><span class="punc">:</span>     <span class="val">#111110</span><span class="punc">;</span></span></div>
+            <div class="code-line"><span class="ln">03</span><span>  <span class="prop">--surface</span><span class="punc">:</span><span class="val">#191918</span><span class="punc">;</span></span></div>
+            <div class="code-line"><span class="ln">04</span><span>  <span class="prop">--content</span><span class="punc">:</span><span class="val">#F4F3F1</span><span class="punc">;</span></span></div>
+            <div class="code-line line-acc"><span class="ln">05</span><span>  <span class="prop">--accent</span><span class="punc">:</span> <span class="val">#5B8FF5</span><span class="punc">;</span> <span class="com">/* only one */</span></span></div>
+            <div class="code-line"><span class="ln">06</span><span>  <span class="prop">--line</span><span class="punc">:</span>   <span class="val">#363531</span><span class="punc">;</span></span></div>
+            <div class="code-line"><span class="ln">07</span><span>  <span class="prop">--radius</span><span class="punc">:</span> <span class="val">2px</span><span class="punc">;</span></span></div>
+            <div class="code-line"><span class="ln">08</span><span><span class="punc">}</span></span></div>
+            <div class="code-line"><span class="ln">09</span><span><span class="prompt">$</span> <span class="cursor"></span></span></div>
+          </div>
+          <div class="term-foot"><span>Ln 09, col 3</span><span>CSS / 100%</span></div>
+        </div>
+      </div>
+      <footer class="tile-foot"><span>Borrows code block</span><span>Pushes tokens as object</span></footer>
+    </article>
+
+    <article class="tile" data-index="16" style="--i:15">
+      <header class="tile-head">
+        <span class="tile-num">16</span>
+        <h2 class="tile-name">Serial Label</h2>
+        <span class="tile-tag">Print / Label</span>
+        <div class="rate" role="group" aria-label="Rate study 16 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s16">
+        <span class="cutline"></span>
+        <div class="label-main">
+          <div class="label-top"><span>Style Lab</span><span>UD-01</span></div>
+          <div class="label-mid"><strong>SIGNAL</strong><span class="label-sq"></span></div>
+          <div class="barcode"></div>
+          <div class="label-bottom"><span>SER 2026-0001</span><span>Surface / Ink</span></div>
+        </div>
+        <div class="label-sub">Property of Udit · Accent 01</div>
+        <span class="stamp">01</span>
+      </div>
+      <footer class="tile-foot"><span>Borrows hardware sticker</span><span>Pushes serial identity</span></footer>
+    </article>
+
+    <article class="tile" data-index="17" style="--i:16">
+      <header class="tile-head">
+        <span class="tile-num">17</span>
+        <h2 class="tile-name">Polar Index</h2>
+        <span class="tile-tag">Data / Radial</span>
+        <div class="rate" role="group" aria-label="Rate study 17 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s17">
+        <svg viewBox="0 0 320 180" aria-label="Radial index of eight axes">
+          <circle class="ring" cx="160" cy="92" r="28"/>
+          <circle class="ring" cx="160" cy="92" r="44"/>
+          <circle class="ring" cx="160" cy="92" r="60"/>
+          <line class="spoke" x1="160" y1="92" x2="160" y2="32"/>
+          <line class="spoke" x1="160" y1="92" x2="202.4" y2="49.6"/>
+          <line class="spoke-acc" x1="160" y1="92" x2="220" y2="92"/>
+          <line class="spoke" x1="160" y1="92" x2="202.4" y2="134.4"/>
+          <line class="spoke" x1="160" y1="92" x2="160" y2="152"/>
+          <line class="spoke" x1="160" y1="92" x2="117.6" y2="134.4"/>
+          <line class="spoke" x1="160" y1="92" x2="100" y2="92"/>
+          <line class="spoke" x1="160" y1="92" x2="117.6" y2="49.6"/>
+          <circle class="node" cx="160" cy="32" r="1.8"/>
+          <circle class="node" cx="202.4" cy="49.6" r="1.8"/>
+          <circle class="node-acc" cx="220" cy="92" r="3"/>
+          <circle class="node" cx="202.4" cy="134.4" r="1.8"/>
+          <circle class="node" cx="160" cy="152" r="1.8"/>
+          <circle class="node" cx="117.6" cy="134.4" r="1.8"/>
+          <circle class="node" cx="100" cy="92" r="1.8"/>
+          <circle class="node" cx="117.6" cy="49.6" r="1.8"/>
+          <circle class="core" cx="160" cy="92" r="13"/>
+          <text class="core-text" x="160" y="94" text-anchor="middle">S/01</text>
+          <text x="160" y="16" text-anchor="middle">TYPE</text>
+          <text x="211" y="40" text-anchor="start">GRID</text>
+          <text x="232" y="94" text-anchor="start" class="t-acc">ACCENT</text>
+          <text x="211" y="146" text-anchor="start">LINE</text>
+          <text x="160" y="168" text-anchor="middle">COLOR</text>
+          <text x="109" y="146" text-anchor="end">MOTION</text>
+          <text x="88" y="94" text-anchor="end">SPACE</text>
+          <text x="109" y="40" text-anchor="end">VOICE</text>
+          <text class="cap" x="16" y="172">8 AXES / 1 ACCENT</text>
+        </svg>
+      </div>
+      <footer class="tile-foot"><span>Borrows radial plot</span><span>Pushes eight axes</span></footer>
+    </article>
+
+    <article class="tile" data-index="18" style="--i:17">
+      <header class="tile-head">
+        <span class="tile-num">18</span>
+        <h2 class="tile-name">Registration</h2>
+        <span class="tile-tag">Print / Marks</span>
+        <div class="rate" role="group" aria-label="Rate study 18 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s18">
+        <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+        <span class="trim"></span>
+        <span class="cross"><i></i></span>
+        <span class="meta left">Trim 148 × 210 mm<br>Reg / A</span>
+        <span class="meta right">Style Lab 01<br>09.12.2026</span>
+        <span class="colorbar"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <footer class="tile-foot"><span>Borrows print registration</span><span>Pushes maximum restraint</span></footer>
+    </article>
+
+    <article class="tile" data-index="19" style="--i:18">
+      <header class="tile-head">
+        <span class="tile-num">19</span>
+        <h2 class="tile-name">Concrete Type</h2>
+        <span class="tile-tag">Type / Poem</span>
+        <div class="rate" role="group" aria-label="Rate study 19 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s19">
+        <div class="poem">
+          <p class="l1">paper speaks.</p>
+          <p class="l2">ink answers.</p>
+          <p class="l3">the grid listens.</p>
+          <p class="l4">accent insists.</p>
+          <span class="poem-note">Four lines / one color</span>
+        </div>
+      </div>
+      <footer class="tile-foot"><span>Borrows editorial type</span><span>Pushes poem as layout</span></footer>
+    </article>
+
+    <article class="tile" data-index="20" style="--i:19">
+      <header class="tile-head">
+        <span class="tile-num">20</span>
+        <h2 class="tile-name">Monogram</h2>
+        <span class="tile-tag">Identity / Mark</span>
+        <div class="rate" role="group" aria-label="Rate study 20 out of 5"><button class="rate-seg" type="button" data-v="1" aria-label="1 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="2" aria-label="2 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="3" aria-label="3 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="4" aria-label="4 of 5" aria-pressed="false"></button><button class="rate-seg" type="button" data-v="5" aria-label="5 of 5" aria-pressed="false"></button></div>
+      </header>
+      <div class="stage s20">
+        <div class="mark-frame">
+          <div class="mark-top"><span>UD-01</span><span>Personal mark</span></div>
+          <div class="mark-glyph">U<span class="mark-sq"></span></div>
+          <div class="mark-bottom"><span>Udit Agarwal</span><span>Vol. 01 / 2026</span></div>
+        </div>
+      </div>
+      <footer class="tile-foot"><span>Borrows monogram</span><span>Pushes grid + frame</span></footer>
+    </article>
+
+  </main>
+
+  <footer class="foot">
+    <span>Style Lab / Vol. 01</span>
+    <span>Surface #191918 · Content #F4F3F1 · Accent #5B8FF5</span>
+    <span>End / 20</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const lab = document.getElementById('lab');
+  const countEl = document.getElementById('ratedCount');
+  const copyBtn = document.getElementById('copyRatings');
+  const ratings = new Map();
+  const STORE = 'style-lab-ratings';
+
+  try {
+    for (const [n, v] of JSON.parse(localStorage.getItem(STORE) || '[]')) ratings.set(n, v);
+  } catch {}
+
+  const sync = () => {
+    countEl.textContent = String(ratings.size).padStart(2, '0') + ' / 20';
+    copyBtn.disabled = ratings.size === 0;
+    copyBtn.textContent = 'Copy ratings';
+  };
+
+  const paint = (tile) => {
+    const n = tile.dataset.index;
+    const value = ratings.get(n) || 0;
+    tile.classList.toggle('is-rated', value > 0);
+    tile.querySelectorAll('.rate-seg').forEach((seg) => {
+      const v = Number(seg.dataset.v);
+      seg.classList.toggle('on', v <= value);
+      seg.setAttribute('aria-pressed', String(v === value));
+    });
+    tile.querySelector('.rate').setAttribute('aria-label', value ? 'Study ' + n + ' rated ' + value + ' of 5' : 'Rate study ' + n + ' out of 5');
+  };
+
+  lab.querySelectorAll('.tile').forEach((tile) => {
+    const n = tile.dataset.index;
+    const segs = [...tile.querySelectorAll('.rate-seg')];
+    segs.forEach((seg) => {
+      seg.addEventListener('click', () => {
+        const v = Number(seg.dataset.v);
+        if (ratings.get(n) === v) ratings.delete(n); else ratings.set(n, v);
+        segs.forEach((s) => s.classList.remove('pv'));
+        paint(tile);
+        sync();
+        try { localStorage.setItem(STORE, JSON.stringify([...ratings])); } catch {}
+      });
+      seg.addEventListener('pointerenter', () => {
+        const v = Number(seg.dataset.v);
+        segs.forEach((s) => s.classList.toggle('pv', Number(s.dataset.v) <= v && !s.classList.contains('on')));
+      });
+      seg.addEventListener('pointerleave', () => segs.forEach((s) => s.classList.remove('pv')));
+    });
+    paint(tile);
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    const text = [...ratings.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([n, v]) => n + ':' + v).join(', ');
+    try {
+      await navigator.clipboard.writeText(text);
+      copyBtn.textContent = 'Copied ' + text;
+      setTimeout(() => { copyBtn.textContent = 'Copy ratings'; }, 1600);
+    } catch {
+      copyBtn.textContent = text;
+    }
+  });
+
+  sync();
+
+  const knob = document.getElementById('knob');
+  const knobVal = document.getElementById('knobVal');
+  let knobValue = 7;
+  const setKnob = (v) => {
+    knobValue = Math.max(0, Math.min(23, v));
+    knob.style.setProperty('--turn', knobValue * 15 + 'deg');
+    knob.setAttribute('aria-valuenow', String(knobValue));
+    knobVal.textContent = String(knobValue).padStart(2, '0');
+  };
+  const angleToValue = (e) => {
+    const r = knob.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    let deg = Math.atan2(dx, -dy) * 180 / Math.PI;
+    if (deg < 0) deg += 360;
+    return Math.round(deg / 15) % 24;
+  };
+  knob.addEventListener('pointerdown', (e) => {
+    knob.setPointerCapture(e.pointerId);
+    setKnob(angleToValue(e));
+  });
+  knob.addEventListener('pointermove', (e) => {
+    if (knob.hasPointerCapture(e.pointerId)) setKnob(angleToValue(e));
+  });
+  knob.addEventListener('keydown', (e) => {
+    const map = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 };
+    if (e.key in map) { e.preventDefault(); setKnob(knobValue + map[e.key]); }
+    if (e.key === 'Home') { e.preventDefault(); setKnob(0); }
+    if (e.key === 'End') { e.preventDefault(); setKnob(23); }
+  });
+  setKnob(knobValue);
+
+  const g = document.getElementById('halftoneDots');
+  if (g) {
+    const NS = 'http://www.w3.org/2000/svg';
+    for (let y = 8; y < 196; y += 8) {
+      for (let x = 8; x < 316; x += 8) {
+        const d = Math.hypot(x - 160, y - 100);
+        const r = 3.9 * (1 - d / 105);
+        if (r < .45) continue;
+        const c = document.createElementNS(NS, 'circle');
+        c.setAttribute('cx', x);
+        c.setAttribute('cy', y);
+        c.setAttribute('r', r.toFixed(2));
+        c.setAttribute('fill', d > 52 && d < 58 ? 'var(--accent)' : 'var(--ink)');
+        g.appendChild(c);
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>
