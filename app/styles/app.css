@@ -255,3 +255,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+.study-title { grid-column: 1; grid-row: 2; }
+.study-sub { grid-column: 2; grid-row: 2; }
+.study-about { grid-column: 1 / -1; grid-row: 3; max-width: 88ch; margin: 14px 0 0; font-size: 12px; line-height: 1.6; color: var(--ink-3); }
+@media (max-width: 720px) {
+  .study-title, .study-sub, .study-about { grid-column: 1; grid-row: auto; }
+}

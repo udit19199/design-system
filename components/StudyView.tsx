@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Rating from "@/components/Rating";
 import { studyComponents } from "@/components/studies";
-import { pad, studies, type Study } from "@/lib/studies";
+import { pad, ratingKey, studies, type Study } from "@/lib/studies";
 
 const variantNames = ["As built", "Reframed", "Pushed"];
 
@@ -25,6 +25,7 @@ export default function StudyView({ study }: { study: Study }) {
           {study.tag}
         </div>
         <h1 className="study-title">{study.name}</h1>
+        <p className="study-about">{study.about}</p>
         <div className="study-sub">
           <span>{study.borrows}</span>
           <span>{study.pushes}</span>
@@ -37,7 +38,7 @@ export default function StudyView({ study }: { study: Study }) {
               <span className="variant-num">V{v}</span>
               <span className="variant-name">{variantNames[v - 1]}</span>
               <Rating
-                storageKey={`study-${pad(study.n)}-v${v}`}
+                storageKey={ratingKey(study, v)}
                 label={`Study ${pad(study.n)} version ${v}`}
               />
             </header>

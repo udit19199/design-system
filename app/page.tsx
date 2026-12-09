@@ -1,25 +1,45 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { studyComponents } from "@/components/studies";
-import { pad, studies } from "@/lib/studies";
+import { pad, ratingKey, studies } from "@/lib/studies";
 
 export default function IndexPage() {
+  const [best, setBest] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    const next: Record<string, number> = {};
+    for (const study of studies) {
+      let bestV = 1;
+      let bestScore = 0;
+      for (let v = 1; v <= 3; v++) {
+        const score = Number(localStorage.getItem(ratingKey(study, v))) || 0;
+        if (score > bestScore) {
+          bestScore = score;
+          bestV = v;
+        }
+      }
+      next[study.slug] = bestV;
+    }
+    setBest(next);
+  }, []);
+
   return (
     <main className="page">
       <header className="mast">
         <div className="mast-copy">
           <div className="eyebrow">
             <span className="eyebrow-dot" />
-            Style Lab <span className="sep">/</span> Vol. 01{" "}
-            <span className="sep">/</span> 20 Studies
+            Style Lab <span className="sep">/</span> Vol. 01 <span className="sep">/</span> 20 Studies
           </div>
           <h1>
             A lab for a look that’s <em>yours.</em>
           </h1>
           <p className="lede">
-            Dark surface, light type, one accent. Structure borrowed from
-            markdown graphs and hardware spec sheets, pushed somewhere new. Open
-            a study, flip its versions, rate what feels like you.
+            Dark surface, light type, one accent. Structure borrowed from markdown graphs and hardware spec
+            sheets, pushed somewhere new. Each card previews your best-rated version; open a study to flip all
+            three.
           </p>
         </div>
         <aside className="mast-meta">
@@ -49,7 +69,7 @@ export default function IndexPage() {
 
       <div className="toolbar">
         <span>20 studies / one accent / no copies</span>
-        <span className="hint">Each study opens to three versions</span>
+        <span className="hint">Preview = your best-rated version</span>
       </div>
 
       <div className="lab">
@@ -69,7 +89,7 @@ export default function IndexPage() {
                 <span className="card-arrow">↗</span>
               </header>
               <div className="card-stage" aria-hidden="true">
-                <Stage variant={1} />
+                <Stage variant={best[study.slug] ?? 1} />
               </div>
               <footer className="tile-foot">
                 <span>{study.borrows}</span>
