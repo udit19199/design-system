@@ -5,6 +5,7 @@ import "./styles/lab.css";
 import "./styles/app.css";
 import "./styles/variants.css";
 import "./styles/type.css";
+import "./styles/tactile.css";
 
 const inter = localFont({
   src: "./fonts/InterVariable.woff2",
