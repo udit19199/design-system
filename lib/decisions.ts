@@ -21,17 +21,17 @@ export type Tokens = {
 };
 
 export const base: Tokens = {
-  page: "#111110",
-  raised: "#191918",
-  sunken: "#0b0b0a",
-  c1: "#f4f3f1",
-  c2: "#d6d5d1",
-  c3: "#a9a69f",
-  c4: "#8f8c85",
-  line: "#363531",
-  accent: "#5b8ff5",
-  accentStrong: "#8fb3ff",
-  danger: "#e8a23a",
+  page: "oklch(0.177 0.002 95)",
+  raised: "oklch(0.213 0.002 95)",
+  sunken: "oklch(0.149 0.002 95)",
+  c1: "oklch(0.964 0.003 95)",
+  c2: "oklch(0.873 0.006 95)",
+  c3: "oklch(0.82 0.008 95)",
+  c4: "oklch(0.77 0.01 95)",
+  line: "oklch(0.329 0.007 95)",
+  accent: "oklch(0.662 0.162 262.5)",
+  accentStrong: "oklch(0.77 0.116 262.5)",
+  danger: "oklch(0.69 0.14 72.8)",
   display: "var(--font-instrument)",
   text: "var(--font-inter)",
   label: "var(--font-plex)",
@@ -52,9 +52,9 @@ export const decisions: Decision[] = [
     name: "Surfaces",
     question: "How far apart the page, cards and inputs sit.",
     options: [
-      { name: "Lab", note: "Page #111110, card #191918, input #0B0B0A. Small warm steps.", set: {} },
-      { name: "Deep", note: "Darker page, lighter cards: panels lift clearly.", set: { page: "#0b0b0a", raised: "#1d1d1b", sunken: "#050504" } },
-      { name: "Flat", note: "One tone; only hairlines separate things.", set: { page: "#131312", raised: "#131312", sunken: "#131312" } },
+      { name: "Lab", note: "Page L 0.177, card L 0.213, input L 0.149. Small warm steps.", set: {} },
+      { name: "Deep", note: "Darker page, lighter cards: panels lift clearly.", set: { page: "oklch(0.149 0.002 95)", raised: "oklch(0.23 0.004 95)", sunken: "oklch(0.11 0.002 95)" } },
+      { name: "Flat", note: "One tone; only hairlines separate things.", set: { page: "oklch(0.186 0.002 95)", raised: "oklch(0.186 0.002 95)", sunken: "oklch(0.186 0.002 95)" } },
     ],
   },
   {
@@ -63,9 +63,9 @@ export const decisions: Decision[] = [
     name: "Text ramp",
     question: "How many text greys, and how far apart.",
     options: [
-      { name: "Four steps", note: "Heading, body, caption, label. All above 5.6:1.", set: {} },
-      { name: "Three steps", note: "Body and heading share one white; fewer choices.", set: { c2: "#f4f3f1", c3: "#a9a69f", c4: "#a9a69f" } },
-      { name: "High contrast", note: "Brighter captions and labels, closer to the body.", set: { c2: "#e4e3df", c3: "#c2bfb8", c4: "#a9a69f" } },
+      { name: "Four steps", note: "Heading, body, caption, label. APCA Lc 99 / 80 / 70 / 60.", set: {} },
+      { name: "Three steps", note: "Body and heading share one white; fewer choices.", set: { c2: "oklch(0.964 0.003 95)", c3: "oklch(0.795 0.009 95)", c4: "oklch(0.795 0.009 95)" } },
+      { name: "High contrast", note: "Body at Lc 89, captions 78, labels 67.", set: { c2: "oklch(0.92 0.005 95)", c3: "oklch(0.86 0.007 95)", c4: "oklch(0.8 0.009 95)" } },
     ],
   },
   {
@@ -74,9 +74,9 @@ export const decisions: Decision[] = [
     name: "Accent",
     question: "How the blue shows up.",
     options: [
-      { name: "Filled", note: "Primary button filled #5B8FF5.", set: {} },
+      { name: "Filled", note: "Primary button filled oklch(0.662 0.162 262.5), your blue. Dark label 6:1.", set: {} },
       { name: "Signal only", note: "Buttons stay neutral; blue only marks state: dot, focus, active.", set: { accentRole: "signal" } },
-      { name: "Bright", note: "Lighter blue #8FB3FF as the fill.", set: { accent: "#8fb3ff", accentStrong: "#b5ceff" } },
+      { name: "Bright", note: "Lighter blue L 0.77 as the fill. Paler: the hue has less chroma up there.", set: { accent: "oklch(0.77 0.116 262.5)", accentStrong: "oklch(0.84 0.075 262.5)" } },
     ],
   },
   {
@@ -85,9 +85,9 @@ export const decisions: Decision[] = [
     name: "Error",
     question: "What an error or a destructive action looks like.",
     options: [
-      { name: "Amber", note: "#E8A23A. Warm, sits with the neutrals.", set: {} },
-      { name: "Red", note: "#E5534B. The convention.", set: { danger: "#e5534b" } },
-      { name: "No colour", note: "Main text plus a mark; the blue stays the only colour.", set: { danger: "#f4f3f1" } },
+      { name: "Amber", note: "oklch(0.69 0.14 72.8). Same lightness as the blue; 6.2:1 on cards.", set: {} },
+      { name: "Red", note: "oklch(0.70 0.181 27). The convention; 6.1:1 on cards.", set: { danger: "oklch(0.7 0.181 27)" } },
+      { name: "No colour", note: "Main text plus a mark; the blue stays the only colour.", set: { danger: "oklch(0.964 0.003 95)" } },
     ],
   },
   {

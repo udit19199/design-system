@@ -45,6 +45,7 @@ Dark warm neutral: `#111110` page, `#191918` surface, `#F4F3F1` content, `#A9A69
 ## Rules
 
 - One accent. New colors go through the token set, never ad hoc hex values.
+- New colors are written in oklch; text pairs are checked with APCA (body |Lc| 75+, labels 60+) and accent text on dark with WCAG ~6:1.
 - Every study is genuinely distinct: take one thing from a reference (type, line-work, structure or color) and push it somewhere new.
 - Tactile means physical: layered bevels, 2px collapsing side walls, knurled rims, recessed wells, detent easing. Adapt the technique, not the colors.
 - Check UI at desktop and 390px wide: no horizontal scroll, no overflow, no console errors. Break it with worst-case data before calling it done.
