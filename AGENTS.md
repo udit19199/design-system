@@ -24,6 +24,7 @@ References (borrow, never copy):
 | `components/ui/` | The system's components, each with a `*.meta.ts`; styles in `ui.css`. Only layout props (`style: Layout`) are accepted. |
 | `app/kitchen-sink/` | Every token and component under any axis combination, with measured contrast; prints the root attributes for the chosen mix. |
 | `app/influences/` + `lib/influences.ts` | The 59 designers whose sites were read, what was borrowed, where it landed. |
+| `app/interactions/` + `components/interactions/` | Interaction lab (Emil's aiforui.dev method): 50 numbered pieces in five batches grown from the studies rated 4; ratings in `ix-NN` keys. Next: rate, then a new batch keeps what the 4s and 5s share. |
 | `app/system/page.tsx` | System decisions: 9 token decisions x 3 options on one sample screen, plus 6 component candidates; ratings in `system-*` keys. Feeds DESIGN.md. |
 | `lib/decisions.ts` | Base tokens, the decision options and component candidates. |
 | `components/Specimen.tsx` | The sample screen each option renders. |
