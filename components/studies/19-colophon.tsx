@@ -6,9 +6,9 @@ export default function Colophon({ variant = 1 }: { variant?: number }) {
           <div className="col-head"><span>Production</span><span>Vol. 01</span></div>
           {[
             ["Typefaces", "Inter / Instrument Serif / IBM Plex Mono"],
-            ["Paper", "Surface #191918"],
+            ["Paper", "Surface oklch 0.213"],
             ["Grid", "22 px / 2 px radius"],
-            ["Accent", "Signal 01 / #5B8FF5"],
+            ["Accent", "Signal 01 / oklch 0.662 0.162 262.5"],
             ["Edition", "20 studies / 3 versions"],
             ["Built", "09 Dec 2026"],
           ].map(([k, v]) => (
@@ -43,7 +43,7 @@ export default function Colophon({ variant = 1 }: { variant?: number }) {
         <div className="col-sub">Vol. 01 / 2026</div>
         <p className="col-body">
           Set in Inter, Instrument Serif and IBM Plex Mono. Built on a 22 px grid with a 2 px radius. One accent
-          throughout: Signal 01, #5B8FF5.
+          throughout: Signal 01, oklch(0.662 0.162 262.5).
         </p>
         <div className="col-rule" />
         <div className="col-bottom">

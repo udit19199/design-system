@@ -222,7 +222,7 @@ export default function TypeLab() {
             changes its voice.
           </p>
           <div className="stack-row">
-            <code style={faceStyle(stack[2])}>--accent: #5B8FF5;</code>
+            <code style={faceStyle(stack[2])}>--accent: oklch(0.662 0.162 262.5);</code>
             <span className="stack-btn" style={faceStyle(stack[1])}>
               Read the spec
             </span>

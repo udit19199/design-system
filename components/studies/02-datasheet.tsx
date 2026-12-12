@@ -1,7 +1,7 @@
 const rows = [
-  { name: "surface", nominal: "#191918", tol: "±0", unit: "hex" },
-  { name: "content", nominal: "#F4F3F1", tol: "±0", unit: "hex" },
-  { name: "line", nominal: "#363531", tol: "±0", unit: "hex" },
+  { name: "surface", nominal: "0.213 0.002 95", tol: "±0", unit: "oklch" },
+  { name: "content", nominal: "0.964 0.003 95", tol: "±0", unit: "oklch" },
+  { name: "line", nominal: "0.329 0.007 95", tol: "±0", unit: "oklch" },
   { name: "accent", nominal: "SIGNAL-01", tol: "±0", unit: "oklch", acc: true },
   { name: "type", nominal: "MONO / 10", tol: "±0", unit: "px" },
   { name: "grid", nominal: "22", tol: "±0", unit: "px" },

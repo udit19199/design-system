@@ -22,7 +22,7 @@ export default function Schematic({ variant = 1 }: { variant?: number }) {
             <path
               d="M10 0H0V10"
               fill="none"
-              stroke="#2e2d2a"
+              stroke="oklch(0.297 0.006 91.6)"
               strokeWidth=".5"
             />
           </pattern>
