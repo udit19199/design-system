@@ -14,7 +14,7 @@ export const influences: Influence[] = [
   { name: "Brian Lovin", url: "https://brianlovin.com", borrowed: "Semantic background tokens by job, not by shade", landed: "surface roles" },
   { name: "Paul Stamatiou", url: "https://paulstamatiou.com", borrowed: "Dark mode tinted by hue in oklch", landed: "palette tints" },
   { name: "Rasmus Andersson", url: "https://rsms.me", borrowed: "Hairlines divided by pixel ratio; an 8px unit; a #333 page", landed: "--hairline · density space · ground lifted" },
-  { name: "Tobias van Schneider", url: "https://vanschneider.com", borrowed: "Very tight tracking on large display type", landed: "type grotesk tracking" },
+  { name: "Tobias van Schneider", url: "https://vanschneider.com", borrowed: "Very tight tracking on large display type", landed: "grotesk tracking" },
   { name: "Rafael Conde", url: "https://rafa.design", borrowed: "3px currentColor focus with a 4px offset; ui-rounded", landed: "focus bold · type rounded" },
   { name: "Lochie Axon", url: "https://lochieaxon.com", borrowed: "Raw HTML with no stylesheet", landed: "noted" },
   { name: "Alasdair Monk", url: "https://alasdairmonk.com", borrowed: "Two-step neutral stack: page and card", landed: "ground steps" },
