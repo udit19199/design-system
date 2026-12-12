@@ -6,6 +6,7 @@ import "./styles/app.css";
 import "./styles/variants.css";
 import "./styles/type.css";
 import "./styles/tactile.css";
+import "./styles/system.css";
 
 const inter = localFont({
   src: "./fonts/InterVariable.woff2",
@@ -84,6 +85,7 @@ export default function RootLayout({
           <nav className="topbar-nav" aria-label="Lab sections">
             <Link href="/">Index</Link>
             <Link href="/type">Type</Link>
+            <Link href="/system">System</Link>
           </nav>
         </header>
         {children}

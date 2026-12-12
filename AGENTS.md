@@ -18,6 +18,9 @@ References (borrow, never copy):
 | `app/page.tsx` | Index: 20 study cards, each previewing that study's best-rated version. |
 | `app/studies/[slug]/page.tsx` | One study: three variants, each with its own 1-5 rating. |
 | `app/type/page.tsx` | Type lab: 25 pairs, a combinations filter, a 125-stack builder. |
+| `app/system/page.tsx` | System decisions: 9 token decisions x 3 options on one sample screen, plus 6 component candidates; ratings in `system-*` keys. Feeds DESIGN.md. |
+| `lib/decisions.ts` | Base tokens, the decision options and component candidates. |
+| `components/Specimen.tsx` | The sample screen each option renders. |
 | `components/studies/NN-*.tsx` | One component per study, `variant` prop 1-3. |
 | `components/studies/index.ts` | Slug to component registry. |
 | `components/StudyView.tsx` | Study header, three variant cards, prev/next. |

@@ -1,0 +1,290 @@
+.decision {
+  padding-top: 30px;
+}
+.decision + .decision {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.decision-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.decision-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1;
+}
+.decision-q {
+  flex-basis: 100%;
+  max-width: 70ch;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+.option-note {
+  margin: 8px 1px 2px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.spec {
+  margin-top: 9px;
+  padding: 16px;
+  background: var(--x-page);
+  font-family: var(--x-text);
+  font-size: var(--x-size);
+  color: var(--x-c2);
+}
+.spec-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--x-size) * 0.75);
+  min-width: 0;
+  padding: calc(var(--x-size) * 1.15);
+  background: var(--x-raised);
+  border: 1px solid var(--x-line);
+  border-radius: var(--x-radius);
+}
+.spec-kicker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--x-label);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--x-c4);
+}
+.spec-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--x-accent);
+}
+.spec-title {
+  margin: 0;
+  font-family: var(--x-display);
+  font-size: calc(var(--x-size) * 1.9);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--x-c1);
+  overflow-wrap: anywhere;
+}
+.spec-body {
+  margin: 0;
+  line-height: 1.55;
+  color: var(--x-c2);
+}
+.spec-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.spec-label {
+  font-family: var(--x-label);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--x-c3);
+}
+.spec-input {
+  width: 100%;
+  min-width: 0;
+  padding: calc(var(--x-size) * 0.6) calc(var(--x-size) * 0.7);
+  border: 1px solid var(--x-danger);
+  border-radius: var(--x-radius);
+  background: var(--x-sunken);
+  color: var(--x-c1);
+  font: inherit;
+  font-size: max(16px, var(--x-size));
+}
+.spec-input:focus-visible {
+  outline: 2px solid var(--x-accent);
+  outline-offset: 1px;
+}
+.spec-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: calc(var(--x-size) * 0.86);
+  color: var(--x-danger);
+}
+.spec-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--x-label);
+  font-size: 9px;
+}
+.spec-meta {
+  font-family: var(--x-label);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--x-c4);
+  font-variant-numeric: tabular-nums;
+}
+.spec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: calc(var(--x-size) * 0.4);
+  border-top: 1px solid var(--x-line);
+}
+.spec-btn {
+  padding: calc(var(--x-size) * 0.55) calc(var(--x-size) * 1);
+  border: 1px solid var(--x-line);
+  border-radius: var(--x-radius);
+  background: var(--x-raised);
+  color: var(--x-c1);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    color 0.18s var(--ease);
+}
+.spec-btn:hover {
+  border-color: var(--x-c3);
+}
+.spec-btn:focus-visible {
+  outline: 2px solid var(--x-accent);
+  outline-offset: 2px;
+}
+.spec-btn.is-primary {
+  background: var(--x-accent);
+  border-color: var(--x-accent);
+  color: var(--x-page);
+}
+.spec-btn.is-primary:hover {
+  background: var(--x-accent-strong);
+  border-color: var(--x-accent-strong);
+}
+.spec-btn.is-danger {
+  margin-left: auto;
+  background: transparent;
+  border-color: transparent;
+  color: var(--x-danger);
+}
+.spec-btn.is-danger:hover {
+  border-color: var(--x-danger);
+}
+.accent-signal .spec-btn.is-primary {
+  background: var(--x-c1);
+  border-color: var(--x-c1);
+  color: var(--x-page);
+}
+.accent-signal .spec-btn.is-primary:hover {
+  background: var(--x-c2);
+}
+.accent-signal .spec-btn.is-primary::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  vertical-align: 0.1em;
+  background: var(--x-accent);
+}
+
+.depth-tactile .spec-card {
+  box-shadow:
+    inset 0 1px 0 var(--bevel-hi),
+    inset 0 -1px 0 var(--bevel-lo),
+    0 3px 0 -1px var(--wall),
+    0 14px 26px -20px rgba(0, 0, 0, 0.9);
+}
+.depth-tactile .spec-input {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+.depth-tactile .spec-btn:not(.is-danger) {
+  box-shadow:
+    inset 0 1px 0 var(--bevel-hi),
+    0 2px 0 var(--wall);
+}
+.depth-soft .spec-card {
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.8);
+}
+.depth-soft .spec-btn:not(.is-danger) {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.press-detent .spec-btn {
+  transition:
+    background 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    translate 70ms var(--ease-detent),
+    box-shadow 70ms var(--ease-detent);
+}
+.press-detent .spec-btn:active {
+  translate: 0 2px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.press-ease .spec-btn {
+  transition:
+    background 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    transform 0.18s var(--ease);
+}
+.press-ease .spec-btn:active {
+  transform: scale(0.97);
+}
+
+.cand {
+  display: grid;
+  place-items: center;
+  min-height: 132px;
+  margin-top: 9px;
+  padding: 14px;
+}
+.cand-keys {
+  display: flex;
+  gap: 4px;
+  transform: scale(2.4);
+}
+.cand-panel {
+  width: 100%;
+}
+.cand-panel:active {
+  translate: none;
+}
+.cand-lines {
+  height: 46px;
+  margin-top: 8px;
+  background: repeating-linear-gradient(180deg, var(--line) 0 1px, transparent 1px 10px);
+}
+.cand-well {
+  aspect-ratio: auto;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 96px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.cand-nav {
+  width: 100%;
+}
+.cand-segments .rate {
+  transform: scale(2);
+}
+
+@media (max-width: 720px) {
+  .decision-name {
+    font-size: 28px;
+  }
+  .spec {
+    padding: 10px;
+  }
+}
