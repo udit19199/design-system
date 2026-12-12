@@ -6,9 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "ds:theme": "node scripts/ds-theme.ts",
-    "ds:check": "node scripts/ds-validate.ts"
+    "start": "next start"
   },
   "keywords": [],
   "author": "",
