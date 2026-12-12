@@ -22,7 +22,6 @@
 .ix-mast h1 {
   margin: 0;
   font: 500 clamp(28px, 4vw, 44px) / 1.05 var(--sans);
-  font-stretch: var(--label-stretch);
   letter-spacing: -0.015em;
 }
 .ix-mast p {
@@ -51,9 +50,8 @@
   align-items: baseline;
   justify-content: space-between;
   padding: 14px 16px;
-  font: var(--label-weight) var(--label-size) / 1.4 var(--plex);
-  font-stretch: var(--label-stretch);
-  letter-spacing: var(--label-track);
+  font: 11px / 1.4 var(--plex);
+  letter-spacing: 0.04em;
 }
 .ix-title {
   color: var(--accent);
@@ -119,8 +117,8 @@
   flex-wrap: wrap;
   gap: 6px;
   align-items: center;
-  font: var(--label-weight) var(--label-size) / 1.4 var(--plex);
-  letter-spacing: var(--label-track);
+  font: 11px / 1.4 var(--plex);
+  letter-spacing: 0.04em;
 }
 .ix-pick-label {
   width: 44px;

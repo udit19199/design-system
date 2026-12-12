@@ -1,7 +1,7 @@
 :root {
   --sans: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --serif: var(--font-instrument), "Iowan Old Style", Georgia, serif;
-  --plex: var(--font-plex), "SF Mono", ui-monospace, Menlo, monospace;
+  --plex: "Berkeley Mono", var(--font-plex), "SF Mono", ui-monospace, Menlo, monospace;
   --lesson: var(--font-newsreader), Georgia, serif;
 }
 

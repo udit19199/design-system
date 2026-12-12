@@ -1,11 +1,3 @@
-export const typeDirections = [
-  { id: "instrument", name: "Instrument", note: "Barlow, with Barlow Condensed labels. DIN lineage: the lettering on dials, panels and road signs.", sans: "var(--font-barlow), sans-serif", label: "var(--font-barlow-condensed), sans-serif", track: "0.04em" },
-  { id: "manual", name: "Manual", note: "IBM Plex Sans with Plex Mono. The face of IBM hardware and its manuals.", sans: "var(--font-plex-sans), sans-serif", label: "var(--font-plex), monospace", track: "0.06em" },
-  { id: "engraved", name: "Engraved", note: "Archivo, expanded for titles and labels like an engraved front panel, normal width for reading.", sans: "var(--font-archivo), sans-serif", label: "var(--font-archivo), sans-serif", track: "0.08em", stretch: "125%" },
-  { id: "display", name: "Display", note: "Doto dot-matrix for labels and readouts, Atkinson Hyperlegible Next for text. An LCD next to a printed legend.", sans: "var(--font-atkinson), sans-serif", label: "var(--font-doto), monospace", track: "0.04em", size: "14px", weight: "800" },
-  { id: "terminal", name: "Terminal", note: "Martian Mono everywhere, wide for titles, narrow for readouts.", sans: "var(--font-martian), monospace", label: "var(--font-martian), monospace", track: "0.02em" },
-] as const;
-
 export const blueDirections = [
   { id: "cyanotype", name: "Cyanotype", note: "Prussian blue from blueprint paper, lifted to read on dark.", accent: "oklch(0.68 0.11 242)", bright: "oklch(0.76 0.09 242)", hue: 242 },
   { id: "phosphor", name: "Phosphor", note: "A lit oscilloscope trace: cyan-leaning and luminous.", accent: "oklch(0.78 0.12 222)", bright: "oklch(0.85 0.09 222)", hue: 222 },
