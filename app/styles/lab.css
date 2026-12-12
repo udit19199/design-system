@@ -1,6 +1,6 @@
 :root {
-  --n-h: 95;
-  --n-c: 0.002;
+  --n-h: 262.5;
+  --n-c: 0.008;
   --bg: oklch(0.177 var(--n-c) var(--n-h));
   --paper: oklch(0.213 var(--n-c) var(--n-h));
   --paper-2: oklch(0.252 var(--n-c) var(--n-h));
@@ -11,7 +11,7 @@
   --line: oklch(0.329 var(--n-c) var(--n-h));
   --line-soft: oklch(0.268 var(--n-c) var(--n-h));
   --accent: oklch(0.662 0.162 262.5);
-  --accent-bright: oklch(0.77 0.116 264.4);
+  --accent-bright: oklch(0.742 0.126 262.5);
   --dark: oklch(0.149 var(--n-c) var(--n-h));
   --dark-2: oklch(0.195 var(--n-c) var(--n-h));
   --mono: "SF Mono", ui-monospace, "IBM Plex Mono", Menlo, Consolas, monospace;

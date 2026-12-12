@@ -302,6 +302,7 @@
 }
 .palette-opts {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
 }
 .palette-opt {
@@ -350,4 +351,9 @@
   .palette-bar .rate {
     margin-left: 0;
   }
+}
+.palette-checks {
+  margin-left: 8px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
 }
