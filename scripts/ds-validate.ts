@@ -4,7 +4,10 @@ import { OUTPUTS, contrastChecks, generateAxes, generateCss, parseFrontMatter } 
 import type { ComponentMeta } from "../components/ui/meta.ts";
 
 const UI = "components/ui";
-const SCOPE = [UI, "app/kitchen-sink"];
+const SCOPE = [UI, "app"];
+const LAB = ["app/studies", "app/type", "app/system", "app/styles", "app/fonts", "app/page.tsx", "app/layout.tsx"];
+const TAG = String.raw`(?:[^>{}]|\{(?:[^{}]|\{[^{}]*\})*\})*`;
+const checked = (f: string) => SCOPE.some((d) => f.startsWith(d + "/")) && !LAB.some((l) => f === l || f.startsWith(l + "/")) && /\.(tsx?|css)$/.test(f);
 const errors: string[] = [];
 const report = (file: string, line: number, rule: string, message: string) => errors.push(`${file}:${line} ${rule} ${message}`);
 const lineOf = (text: string, index: number) => text.slice(0, index).split("\n").length;
@@ -12,8 +15,7 @@ const lineOf = (text: string, index: number) => text.slice(0, index).split("\n")
 if (process.argv.includes("--hook")) {
   const input = JSON.parse(readFileSync(0, "utf8") || "{}") as { tool_input?: { file_path?: string } };
   const file = relative(process.cwd(), input.tool_input?.file_path ?? "");
-  const watched = file === "DESIGN.md" || (SCOPE.some((d) => file.startsWith(d + "/")) && /\.(tsx?|css)$/.test(file));
-  if (!watched) process.exit(0);
+  if (file !== "DESIGN.md" && !checked(file)) process.exit(0);
 }
 
 const spec = parseFrontMatter(readFileSync("DESIGN.md", "utf8"));
@@ -25,7 +27,7 @@ for (const c of contrastChecks(spec).filter((c) => c.ratio < c.min)) {
 }
 
 const files = SCOPE.flatMap((dir) => readdirSync(dir, { recursive: true, encoding: "utf8" }).map((f) => join(dir, f))).filter((f) =>
-  /\.(tsx|css)$/.test(f),
+  checked(f) && !f.endsWith(".ts"),
 );
 const metas: ComponentMeta[] = [];
 for (const f of readdirSync(UI).filter((f) => f.endsWith(".meta.ts"))) {
@@ -67,8 +69,8 @@ for (const file of files) {
     const max = meta.limits?.maxLabelChars;
     if (max) {
       const labels = [
-        ...text.matchAll(new RegExp(`<${meta.component}\\b[^>]*>([^<{]+)</${meta.component}>`, "g")),
-        ...text.matchAll(new RegExp(`<${meta.component}\\b[^>]*?\\b(?:label|title)="([^"]+)"`, "g")),
+        ...text.matchAll(new RegExp(`<${meta.component}\\b${TAG}>([^<{]+)</${meta.component}>`, "g")),
+        ...text.matchAll(new RegExp(`<${meta.component}\\b${TAG}?\\b(?:label|title)="([^"]+)"`, "g")),
       ];
       for (const m of labels) {
         const label = m[1].trim();
@@ -79,7 +81,7 @@ for (const file of files) {
     }
     const per = meta.limits?.maxPerView;
     if (per) {
-      const hits = [...text.matchAll(new RegExp(`<${meta.component}\\b[^>]*\\b${per.prop}="${per.value}"`, "g"))];
+      const hits = [...text.matchAll(new RegExp(`<${meta.component}\\b${TAG}\\b${per.prop}="${per.value}"`, "g"))];
       if (hits.length > per.max) {
         report(file, lineOf(text, hits[per.max].index), "max-per-view", `${hits.length} ${meta.component}s with ${per.prop}="${per.value}"; keep ${per.max} per view and use another variant for the rest.`);
       }

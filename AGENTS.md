@@ -49,7 +49,7 @@ Dark warm neutral: `#111110` page, `#191918` surface, `#F4F3F1` content, `#A9A69
 
 ## Rules
 
-- The system (`DESIGN.md`, `components/ui`, `app/kitchen-sink`) follows `DESIGN.md` and must pass `npm run ds:check`; the lab studies are a sandbox and are not checked.
+- The system (`DESIGN.md`, `components/ui`, and any new route under `app/`) follows `DESIGN.md` and must pass `npm run ds:check`; the lab studies are a sandbox and are not checked.
 
 - One accent. New colors go through the token set, never ad hoc hex values.
 - New colors are written in oklch; text pairs are checked with APCA (body |Lc| 75+, labels 60+) and accent text on dark with WCAG ~6:1.

@@ -334,4 +334,4 @@ Neutrals are written `n L`: lightness L with the palette's hue and chroma. Every
 
 ## Components
 
-Folder: `components/ui`. Every component has a `*.meta.ts` next to it saying when not to use it. Pages build from these and roles only; `node scripts/ds-validate.ts` checks `components/ui` and `app/kitchen-sink` after every edit. The lab (`app/studies`, `app/type`, `app/system`) is a sandbox and is not checked.
+Folder: `components/ui`. Every component has a `*.meta.ts` next to it saying when not to use it. Pages build from these and roles only; `node scripts/ds-validate.ts` checks `components/ui` and every route under `app/` after every edit. The lab (`app/page.tsx`, `app/studies`, `app/type`, `app/system` and their styles) is a sandbox and is not checked.
