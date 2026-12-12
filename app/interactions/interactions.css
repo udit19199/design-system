@@ -12,6 +12,8 @@
   --dark-2: oklch(0.195 var(--n-c) var(--n-h));
   background: var(--bg);
   color: var(--ink);
+  font-feature-settings: "cv01", "ss03";
+  font-optical-sizing: none;
   max-width: 1560px;
   margin: 0 auto;
   padding: 26px 26px 60px;
