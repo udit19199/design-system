@@ -5,7 +5,7 @@ import type { ComponentMeta } from "../components/ui/meta.ts";
 
 const UI = "components/ui";
 const SCOPE = [UI, "app"];
-const LAB = ["app/studies", "app/type", "app/system", "app/styles", "app/fonts", "app/page.tsx", "app/layout.tsx"];
+const LAB = ["app/studies", "app/type", "app/system", "app/interactions", "app/styles", "app/fonts", "app/page.tsx", "app/layout.tsx"];
 const TAG = String.raw`(?:[^>{}]|\{(?:[^{}]|\{[^{}]*\})*\})*`;
 const checked = (f: string) => SCOPE.some((d) => f.startsWith(d + "/")) && !LAB.some((l) => f === l || f.startsWith(l + "/")) && /\.(tsx?|css)$/.test(f);
 const errors: string[] = [];

@@ -97,6 +97,7 @@ export default function RootLayout({
             <Link href="/">Index</Link>
             <Link href="/type">Type</Link>
             <Link href="/system">System</Link>
+            <Link href="/interactions">Interactions</Link>
             <Link href="/kitchen-sink">Kit</Link>
             <Link href="/influences">Influences</Link>
           </nav>

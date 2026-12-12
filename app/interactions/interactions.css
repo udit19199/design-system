@@ -1,0 +1,83 @@
+.ix-page {
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 26px 26px 60px;
+}
+.ix-mast {
+  padding: 8px 0 26px;
+}
+.ix-mast h1 {
+  margin: 0;
+  font: 500 clamp(28px, 4vw, 44px) / 1.05 var(--sans);
+  letter-spacing: -0.025em;
+}
+.ix-mast p {
+  max-width: 62ch;
+  margin: 12px 0 0;
+  color: var(--ink-2);
+  font: 14px / 1.55 var(--sans);
+}
+.ix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  gap: 14px;
+}
+.ix {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  border: 1px solid var(--line-soft);
+  background: var(--bg);
+}
+.ix-head,
+.ix-foot {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 16px;
+  font: 11px / 1.4 var(--plex);
+  letter-spacing: 0.06em;
+}
+.ix-title {
+  color: var(--accent);
+  white-space: nowrap;
+}
+.ix-n {
+  color: var(--ink-3);
+  margin-right: 6px;
+}
+.ix-hint {
+  color: var(--ink-3);
+  text-align: right;
+}
+.ix-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ix-stage > canvas,
+.ix-stage > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ix-foot {
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line-soft);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+.ix-formula {
+  flex: 1 1 100%;
+  color: var(--ink-2);
+  letter-spacing: 0;
+}
+.ix-readout {
+  flex: 1;
+  white-space: pre;
+  letter-spacing: 0.02em;
+}
