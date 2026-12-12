@@ -85,9 +85,6 @@ export default function RootLayout({
             <Link href="/">Index</Link>
             <Link href="/type">Type</Link>
           </nav>
-          <span className="topbar-accent">
-            <i /> Signal 01
-          </span>
         </header>
         {children}
       </body>

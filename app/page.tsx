@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { studyComponents } from "@/components/studies";
 import { pad, ratingKey, studies } from "@/lib/studies";
@@ -28,65 +28,26 @@ export default function IndexPage() {
   return (
     <main className="page">
       <header className="mast">
-        <div className="mast-copy">
-          <div className="eyebrow">
-            <span className="eyebrow-dot" />
-            Style Lab <span className="sep">/</span> Vol. 01 <span className="sep">/</span> 20 Studies
-          </div>
-          <h1>
-            A lab for a look that’s <em>yours.</em>
-          </h1>
-          <p className="lede">
-            Dark surface, light type, one accent. Structure borrowed from markdown graphs and hardware spec
-            sheets, pushed somewhere new. Each card previews your best-rated version; open a study to flip all
-            three.
-          </p>
-        </div>
-        <aside className="mast-meta">
-          <div className="meta-row">
-            <span>Source</span>
-            <span>MD graph / Spec-01</span>
-          </div>
-          <div className="meta-row">
-            <span>Accent</span>
-            <span className="meta-accent">
-              <i /> Signal 01
-            </span>
-          </div>
-          <div className="meta-row">
-            <span>Set</span>
-            <span>20 studies × 3</span>
-          </div>
-          <div className="meta-row">
-            <span>Type</span>
-            <span>05 faces / 25 pairs</span>
-          </div>
-          <Link href="/type" className="copy-btn type-link">
-            Open type lab
-          </Link>
-        </aside>
+        <h1>Twenty studies, three versions each</h1>
+        <p className="lede">
+          Rate every version from 1 to 5. A 1 gets rebuilt, a 4 or 5 stays. Each card shows your highest-rated
+          version; open a study to compare all three.
+        </p>
       </header>
 
-      <div className="toolbar">
-        <span>20 studies / one accent / no copies</span>
-        <span className="hint">Preview = your best-rated version</span>
-      </div>
-
       <div className="lab">
-        {studies.map((study, i) => {
+        {studies.map((study) => {
           const Stage = studyComponents[study.slug];
           return (
             <Link
               key={study.slug}
               href={`/studies/${study.slug}`}
               className="tile study-card"
-              style={{ "--i": i } as CSSProperties}
             >
               <header className="tile-head">
                 <span className="tile-num">{pad(study.n)}</span>
                 <h2 className="tile-name">{study.name}</h2>
                 <span className="tile-tag">{study.tag}</span>
-                <span className="card-arrow">↗</span>
               </header>
               <div className="card-stage" aria-hidden="true">
                 <Stage variant={best[study.slug] ?? 1} />

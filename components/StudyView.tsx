@@ -14,11 +14,6 @@ export default function StudyView({ study }: { study: Study }) {
 
   return (
     <main className="page study-page">
-      <div className="crumb">
-        <Link href="/">Index</Link>
-        <span>/</span>
-        <span>Study {pad(study.n)}</span>
-      </div>
       <header className="study-head">
         <div className="study-kicker">
           <span className="eyebrow-dot" />
@@ -43,10 +38,6 @@ export default function StudyView({ study }: { study: Study }) {
               />
             </header>
             <Stage variant={v} />
-            <footer className="variant-foot">
-              <span>{study.slug}</span>
-              <span>v{v} / 03</span>
-            </footer>
           </section>
         ))}
       </div>

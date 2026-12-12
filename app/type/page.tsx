@@ -86,14 +86,7 @@ export default function TypeLab() {
   return (
     <main className="page type-page">
       <header className="type-head">
-        <div className="eyebrow">
-          <span className="eyebrow-dot" />
-          Type <span className="sep">/</span> Permutations{" "}
-          <span className="sep">/</span> 05 faces
-        </div>
-        <h1 className="type-title">
-          Every pairing, <em>one table.</em>
-        </h1>
+        <h1 className="type-title">Five faces, every pairing</h1>
         <p className="lede">
           Five faces from three places: Inter and an inline serif voice from AI
           for UI, Instrument Serif and IBM Plex Mono from your portfolio, and
