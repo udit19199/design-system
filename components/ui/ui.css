@@ -303,7 +303,12 @@
   background: var(--accent);
   box-shadow: var(--shadow-control);
   transform: translateX(calc(100% * var(--index)));
-  transition: transform var(--dur-move) var(--ease-out);
+  transition:
+    transform var(--dur-move) var(--ease-out),
+    opacity var(--dur-move) var(--ease-out);
+}
+.ds-segmented[data-empty] .ds-segmented-indicator {
+  opacity: 0;
 }
 .ds-segment {
   min-width: 0;

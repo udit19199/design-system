@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Rating from "@/components/Rating";
 import { applyPalette, paletteKey, palettes } from "@/lib/palettes";
@@ -13,11 +14,14 @@ export default function PaletteBar() {
   }, []);
 
   const current = palettes.find((p) => p.id === active) ?? palettes[1];
+  const hidden = usePathname() === "/kitchen-sink";
 
   useEffect(() => {
     applyPalette(current);
     localStorage.setItem(paletteKey, current.id);
   }, [current]);
+
+  if (hidden) return null;
 
   return (
     <div className="palette-bar">

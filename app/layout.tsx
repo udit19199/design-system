@@ -8,6 +8,8 @@ import "./styles/variants.css";
 import "./styles/type.css";
 import "./styles/tactile.css";
 import "./styles/system.css";
+import "./styles/tokens.css";
+import "@/components/ui/ui.css";
 
 const inter = localFont({
   src: "./fonts/InterVariable.woff2",
@@ -87,6 +89,7 @@ export default function RootLayout({
             <Link href="/">Index</Link>
             <Link href="/type">Type</Link>
             <Link href="/system">System</Link>
+            <Link href="/kitchen-sink">Kit</Link>
           </nav>
         </header>
         <PaletteBar />
