@@ -21,6 +21,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
   gap: 14px;
+  min-width: 0;
 }
 .ix {
   display: grid;
@@ -41,13 +42,16 @@
 }
 .ix-title {
   color: var(--accent);
-  white-space: nowrap;
 }
 .ix-n {
   color: var(--ink-3);
   margin-right: 6px;
 }
+.ix-head {
+  flex-wrap: wrap;
+}
 .ix-hint {
+  margin-left: auto;
   color: var(--ink-3);
   text-align: right;
 }
@@ -78,6 +82,8 @@
 }
 .ix-readout {
   flex: 1;
-  white-space: pre;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   letter-spacing: 0.02em;
 }
