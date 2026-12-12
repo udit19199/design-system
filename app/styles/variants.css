@@ -65,7 +65,7 @@
   position: absolute;
   inset: 19%;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 32%, oklch(0.359 0.005 106.7), oklch(0.256 0.002 106.5) 62%, oklch(0.2 0.002 106.6));
+  background: radial-gradient(circle at 50% 32%, oklch(0.359 var(--n-c) var(--n-h)), oklch(0.256 var(--n-c) var(--n-h)) 62%, oklch(0.2 var(--n-c) var(--n-h)));
   box-shadow:
     inset 0 1px 0 oklch(1 0 0 / 0.16),
     inset 0 -3px 6px oklch(0 0 0 / 0.55),
@@ -166,9 +166,9 @@
   left: -8px;
   right: -8px;
   height: 16px;
-  border: 1px solid oklch(0.402 0.009 88.7);
+  border: 1px solid oklch(0.402 var(--n-c) var(--n-h));
   border-radius: 2px;
-  background: linear-gradient(oklch(0.351 0.005 106.7), oklch(0.226 0.002 106.6));
+  background: linear-gradient(oklch(0.351 var(--n-c) var(--n-h)), oklch(0.226 var(--n-c) var(--n-h)));
   box-shadow:
     0 2px 4px oklch(0 0 0 / 0.55),
     inset 0 1px 0 oklch(1 0 0 / 0.13);
@@ -775,7 +775,7 @@
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0 10px,
-    oklch(0.964 0.003 84.6 / 0.08) 10px 11px
+    oklch(0.964 var(--n-c) var(--n-h) / 0.08) 10px 11px
   );
 }
 .s13.v3 .rung {
@@ -796,8 +796,8 @@
 /* 18 / Registration */
 .s18.v2 {
   background-image:
-    linear-gradient(to right, oklch(0.964 0.003 84.6 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(0.964 0.003 84.6 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, oklch(0.964 var(--n-c) var(--n-h) / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.964 var(--n-c) var(--n-h) / 0.07) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 .s18.v2 .cross {
@@ -915,8 +915,8 @@
 }
 .s20.v3 .mark-frame {
   background-image:
-    linear-gradient(to right, oklch(0.964 0.003 84.6 / 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(0.964 0.003 84.6 / 0.09) 1px, transparent 1px);
+    linear-gradient(to right, oklch(0.964 var(--n-c) var(--n-h) / 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.964 var(--n-c) var(--n-h) / 0.09) 1px, transparent 1px);
   background-size: 12.5% 12.5%;
 }
 .s20.v3 .mark-sq {
@@ -929,7 +929,7 @@
 
 /* 15 / Terminal */
 .s15 .del {
-  color: oklch(0.641 0.011 87.5);
+  color: oklch(0.641 var(--n-c) var(--n-h));
 }
 .s15 .add {
   color: var(--accent);
@@ -964,9 +964,9 @@
 }
 .s16.v3 .label-mini {
   padding: 5px 6px 4px;
-  border: 1px solid oklch(0.177 0.002 106.6);
-  background: oklch(0.964 0.003 84.6);
-  color: oklch(0.177 0.002 106.6);
+  border: 1px solid oklch(0.177 var(--n-c) var(--n-h));
+  background: oklch(0.964 var(--n-c) var(--n-h));
+  color: oklch(0.177 var(--n-c) var(--n-h));
   box-shadow: 1px 1px 0 oklch(0 0 0 / 0.5);
   font-size: clamp(4px, 1.5cqw, 5.5px);
   letter-spacing: 0.06em;
@@ -983,7 +983,7 @@
 }
 .s16.v3 .label-top,
 .s16.v3 .label-bottom {
-  color: oklch(0.397 0.018 94.5);
+  color: oklch(0.397 var(--n-c) var(--n-h));
 }
 .s16.v3 .label-mini-mid {
   display: flex;
@@ -1057,8 +1057,8 @@
 .s03 .case-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; padding: 2px; border: 1px solid var(--line); background: var(--line); }
 .s03 .case-cell { position: relative; aspect-ratio: 1; display: grid; place-items: center; background: var(--paper); font-family: var(--serif); font-size: clamp(12px, 4.6cqw, 22px); line-height: 1; }
 .s03 .case-cell i { position: absolute; right: 2px; bottom: 1px; font-family: var(--mono); font-size: 4px; font-style: normal; color: var(--ink-3); }
-.s03 .case-cell.is-acc { background: var(--accent); color: oklch(0.177 0.002 106.6); }
-.s03 .case-cell.is-acc i { color: oklch(0.177 0.002 106.6 / 0.6); }
+.s03 .case-cell.is-acc { background: var(--accent); color: oklch(0.177 var(--n-c) var(--n-h)); }
+.s03 .case-cell.is-acc i { color: oklch(0.177 var(--n-c) var(--n-h) / 0.6); }
 .s03 .case-cell.v-hatch { background: repeating-linear-gradient(45deg, var(--ink-3) 0 1px, transparent 1px 5px); }
 .s03 .case-cell.v-dot { background: radial-gradient(circle at 50% 50%, var(--ink-3) 0 1.4px, transparent 1.6px) var(--paper); }
 .s03.v3 { flex-direction: row; align-items: center; gap: 14px; }
@@ -1220,11 +1220,11 @@
 .s06 .xs-stack { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding-bottom: 10px; }
 .s06 .xs-layer { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 6px; border: 1px solid var(--ink); background: var(--paper-2); font-size: clamp(5px, 1.9cqw, 7px); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 .s06 .xs-layer i { font-style: normal; color: var(--ink-3); }
-.s06 .l-cap { margin: 0 4%; background: linear-gradient(180deg, oklch(0.323 0.009 106.9), oklch(0.251 0.004 106.7)); }
+.s06 .l-cap { margin: 0 4%; background: linear-gradient(180deg, oklch(0.323 var(--n-c) var(--n-h)), oklch(0.251 var(--n-c) var(--n-h))); }
 .s06 .l-dome { margin: 0 10%; }
-.s06 .l-dome::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 3px, oklch(0.964 0.003 84.6 / 0.1) 3px 4px); }
-.s06 .l-contact { margin: 0 16%; background: var(--accent); border-color: var(--accent); color: oklch(0.177 0.002 106.6); }
-.s06 .l-contact i { color: oklch(0.177 0.002 106.6 / 0.6); }
+.s06 .l-dome::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 3px, oklch(0.964 var(--n-c) var(--n-h) / 0.1) 3px 4px); }
+.s06 .l-contact { margin: 0 16%; background: var(--accent); border-color: var(--accent); color: oklch(0.177 var(--n-c) var(--n-h)); }
+.s06 .l-contact i { color: oklch(0.177 var(--n-c) var(--n-h) / 0.6); }
 .s06 .l-pcb { margin: 0 2%; background: var(--dark-2); }
 .s06 .xs-pins { position: absolute; left: 24%; right: 24%; bottom: 0; height: 10px; display: flex; justify-content: space-between; }
 .s06 .xs-pins i { width: 3px; height: 100%; background: var(--ink-3); }
@@ -1308,7 +1308,7 @@
 
 /* 16 / Serial Label, rebuilt variant */
 .s16.v2 { display: flex; align-items: center; padding: 6%; }
-.s16 .device { position: relative; width: 100%; padding: 10px; border: 1px solid var(--line); background: linear-gradient(180deg, oklch(0.256 0.002 106.5), oklch(0.204 0.002 106.6)); box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06), 0 2px 0 oklch(0.144 0.002 106.7); }
+.s16 .device { position: relative; width: 100%; padding: 10px; border: 1px solid var(--line); background: linear-gradient(180deg, oklch(0.256 var(--n-c) var(--n-h)), oklch(0.204 var(--n-c) var(--n-h))); box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.06), 0 2px 0 oklch(0.144 var(--n-c) var(--n-h)); }
 .s16 .device-top { display: flex; justify-content: space-between; padding-bottom: 8px; font-size: 6px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
 .s16 .device-grille { height: 18px; margin-bottom: 9px; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 4px); }
 .s16 .label-main.is-applied { width: 100%; transform: rotate(-1.2deg); }

@@ -21,14 +21,14 @@ export type Tokens = {
 };
 
 export const base: Tokens = {
-  page: "oklch(0.177 0.002 95)",
-  raised: "oklch(0.213 0.002 95)",
-  sunken: "oklch(0.149 0.002 95)",
-  c1: "oklch(0.964 0.003 95)",
-  c2: "oklch(0.873 0.006 95)",
-  c3: "oklch(0.82 0.008 95)",
-  c4: "oklch(0.77 0.01 95)",
-  line: "oklch(0.329 0.007 95)",
+  page: "oklch(0.177 var(--n-c) var(--n-h))",
+  raised: "oklch(0.213 var(--n-c) var(--n-h))",
+  sunken: "oklch(0.149 var(--n-c) var(--n-h))",
+  c1: "oklch(0.964 var(--n-c) var(--n-h))",
+  c2: "oklch(0.873 var(--n-c) var(--n-h))",
+  c3: "oklch(0.795 var(--n-c) var(--n-h))",
+  c4: "oklch(0.77 var(--n-c) var(--n-h))",
+  line: "oklch(0.329 var(--n-c) var(--n-h))",
   accent: "oklch(0.662 0.162 262.5)",
   accentStrong: "oklch(0.77 0.116 262.5)",
   danger: "oklch(0.69 0.14 72.8)",
@@ -53,8 +53,8 @@ export const decisions: Decision[] = [
     question: "How far apart the page, cards and inputs sit.",
     options: [
       { name: "Lab", note: "Page L 0.177, card L 0.213, input L 0.149. Small warm steps.", set: {} },
-      { name: "Deep", note: "Darker page, lighter cards: panels lift clearly.", set: { page: "oklch(0.149 0.002 95)", raised: "oklch(0.23 0.004 95)", sunken: "oklch(0.11 0.002 95)" } },
-      { name: "Flat", note: "One tone; only hairlines separate things.", set: { page: "oklch(0.186 0.002 95)", raised: "oklch(0.186 0.002 95)", sunken: "oklch(0.186 0.002 95)" } },
+      { name: "Deep", note: "Darker page, lighter cards: panels lift clearly.", set: { page: "oklch(0.149 var(--n-c) var(--n-h))", raised: "oklch(0.23 var(--n-c) var(--n-h))", sunken: "oklch(0.11 var(--n-c) var(--n-h))" } },
+      { name: "Flat", note: "One tone; only hairlines separate things.", set: { page: "oklch(0.186 var(--n-c) var(--n-h))", raised: "oklch(0.186 var(--n-c) var(--n-h))", sunken: "oklch(0.186 var(--n-c) var(--n-h))" } },
     ],
   },
   {
@@ -64,8 +64,8 @@ export const decisions: Decision[] = [
     question: "How many text greys, and how far apart.",
     options: [
       { name: "Four steps", note: "Heading, body, caption, label. APCA Lc 99 / 80 / 70 / 60.", set: {} },
-      { name: "Three steps", note: "Body and heading share one white; fewer choices.", set: { c2: "oklch(0.964 0.003 95)", c3: "oklch(0.795 0.009 95)", c4: "oklch(0.795 0.009 95)" } },
-      { name: "High contrast", note: "Body at Lc 89, captions 78, labels 67.", set: { c2: "oklch(0.92 0.005 95)", c3: "oklch(0.86 0.007 95)", c4: "oklch(0.8 0.009 95)" } },
+      { name: "Three steps", note: "Body and heading share one white; fewer choices.", set: { c2: "oklch(0.964 var(--n-c) var(--n-h))", c3: "oklch(0.795 var(--n-c) var(--n-h))", c4: "oklch(0.795 var(--n-c) var(--n-h))" } },
+      { name: "High contrast", note: "Body at Lc 89, captions 78, labels 67.", set: { c2: "oklch(0.92 var(--n-c) var(--n-h))", c3: "oklch(0.86 var(--n-c) var(--n-h))", c4: "oklch(0.8 var(--n-c) var(--n-h))" } },
     ],
   },
   {
@@ -87,7 +87,7 @@ export const decisions: Decision[] = [
     options: [
       { name: "Amber", note: "oklch(0.69 0.14 72.8). Same lightness as the blue; 6.2:1 on cards.", set: {} },
       { name: "Red", note: "oklch(0.70 0.181 27). The convention; 6.1:1 on cards.", set: { danger: "oklch(0.7 0.181 27)" } },
-      { name: "No colour", note: "Main text plus a mark; the blue stays the only colour.", set: { danger: "oklch(0.964 0.003 95)" } },
+      { name: "No colour", note: "Main text plus a mark; the blue stays the only colour.", set: { danger: "oklch(0.964 var(--n-c) var(--n-h))" } },
     ],
   },
   {

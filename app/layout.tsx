@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import localFont from "next/font/local";
+import PaletteBar from "@/components/PaletteBar";
 import "./styles/lab.css";
 import "./styles/app.css";
 import "./styles/variants.css";
@@ -88,6 +89,7 @@ export default function RootLayout({
             <Link href="/system">System</Link>
           </nav>
         </header>
+        <PaletteBar />
         {children}
       </body>
     </html>
