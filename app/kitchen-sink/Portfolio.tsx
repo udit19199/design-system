@@ -10,7 +10,7 @@ const WORK = [
 export default function Portfolio() {
   return (
     <Section n="05" title="Together: portfolio" note="The home page, built only from the system.">
-      <div className="sink-screen">
+      <div className="sink-screen" data-ds-enter>
         <Kicker>Udit Agarwal</Kicker>
         <h2 className="sink-hero">Software engineer. Doing research with HPE.</h2>
         <p className="sink-hero-lede">Previously at Better.</p>

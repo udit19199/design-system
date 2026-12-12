@@ -60,6 +60,13 @@ const newsreader = localFont({
   display: "swap",
 });
 
+const newsreaderRoman = localFont({
+  src: "./fonts/Newsreader-Roman.woff2",
+  variable: "--font-newsreader-roman",
+  weight: "200 800",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Style Lab",
   description: "A personal design-system lab.",
@@ -78,6 +85,7 @@ export default function RootLayout({
         instrumentSerif.variable,
         plexMono.variable,
         newsreader.variable,
+        newsreaderRoman.variable,
       ].join(" ")}
     >
       <body>
@@ -90,6 +98,7 @@ export default function RootLayout({
             <Link href="/type">Type</Link>
             <Link href="/system">System</Link>
             <Link href="/kitchen-sink">Kit</Link>
+            <Link href="/influences">Influences</Link>
           </nav>
         </header>
         <PaletteBar />

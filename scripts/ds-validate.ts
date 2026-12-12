@@ -23,7 +23,7 @@ if (readFileSync(OUTPUTS.css, "utf8") !== generateCss(spec) || readFileSync(OUTP
   report(OUTPUTS.css, 1, "theme-drift", "differs from DESIGN.md. Run `npm run ds:theme`.");
 }
 for (const c of contrastChecks(spec).filter((c) => c.ratio < c.min)) {
-  report("DESIGN.md", 1, "contrast", `${c.palette}: ${c.fg} on ${c.bg} is ${c.ratio.toFixed(2)}, needs ${c.min}. Move its lightness in DESIGN.md.`);
+  report("DESIGN.md", 1, "contrast", `${c.palette}/${c.ground}: ${c.fg} on ${c.bg} is ${c.ratio.toFixed(2)}, needs ${c.min}. Move its lightness in DESIGN.md.`);
 }
 
 const files = SCOPE.flatMap((dir) => readdirSync(dir, { recursive: true, encoding: "utf8" }).map((f) => join(dir, f))).filter((f) =>

@@ -18,11 +18,12 @@ References (borrow, never copy):
 | `app/page.tsx` | Index: 20 study cards, each previewing that study's best-rated version. |
 | `app/studies/[slug]/page.tsx` | One study: three variants, each with its own 1-5 rating. |
 | `app/type/page.tsx` | Type lab: 25 pairs, a combinations filter, a 125-stack builder. |
-| `DESIGN.md` | The design system's one source: six axes (palette, type, shape, depth, density, motion), dark only, five presets, every role with its job. |
-| `scripts/ds-theme.ts` | Generates `app/styles/tokens.css` and `lib/axes.ts` from `DESIGN.md` and checks 190 contrast pairs. Run `npm run ds:theme` after editing `DESIGN.md`. |
+| `DESIGN.md` | The design system's one source: nine axes (palette, ground, type, shape, depth, density, motion, texture, focus), dark only, five presets, every role with its job. |
+| `scripts/ds-theme.ts` | Generates `app/styles/tokens.css` and `lib/axes.ts` from `DESIGN.md` and checks 285 contrast pairs (every palette on every ground). Run `npm run ds:theme` after editing `DESIGN.md`. |
 | `scripts/ds-validate.ts` | `npm run ds:check`: theme drift, contrast, raw colours, unknown tokens, raw elements, label and per-view limits, kitchen-sink completeness. Runs after every Claude edit via `.claude/settings.json`. |
 | `components/ui/` | The system's components, each with a `*.meta.ts`; styles in `ui.css`. Only layout props (`style: Layout`) are accepted. |
 | `app/kitchen-sink/` | Every token and component under any axis combination, with measured contrast; prints the root attributes for the chosen mix. |
+| `app/influences/` + `lib/influences.ts` | The 59 designers whose sites were read, what was borrowed, where it landed. |
 | `app/system/page.tsx` | System decisions: 9 token decisions x 3 options on one sample screen, plus 6 component candidates; ratings in `system-*` keys. Feeds DESIGN.md. |
 | `lib/decisions.ts` | Base tokens, the decision options and component candidates. |
 | `components/Specimen.tsx` | The sample screen each option renders. |

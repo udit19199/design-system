@@ -4,14 +4,20 @@ export const axes = {
     "graphite": "Graphite",
     "signal": "Signal",
     "cobalt": "Cobalt",
-    "azure": "Azure",
-    "steel": "Steel"
+    "sand": "Sand",
+    "midnight": "Midnight"
+  },
+  "ground": {
+    "ink": "Ink",
+    "lab": "Lab",
+    "lifted": "Lifted"
   },
   "type": {
     "editorial": "Editorial",
     "grotesk": "Grotesk",
+    "literary": "Literary",
     "mono": "Mono",
-    "system": "System"
+    "rounded": "Rounded"
   },
   "shape": {
     "square": "Square",
@@ -32,68 +38,99 @@ export const axes = {
   "motion": {
     "detent": "Detent",
     "ease": "Ease",
+    "spring": "Spring",
+    "snap": "Snap",
     "none": "None"
+  },
+  "texture": {
+    "none": "None",
+    "grain": "Grain",
+    "grid": "Grid",
+    "dashed": "Dashed"
+  },
+  "focus": {
+    "ring": "Ring",
+    "bold": "Bold",
+    "dashed": "Dashed"
   }
 } as const;
 
 export const defaults = {
   "palette": "signal",
+  "ground": "lab",
   "type": "editorial",
   "shape": "eased",
   "depth": "tactile",
   "density": "regular",
-  "motion": "detent"
+  "motion": "detent",
+  "texture": "none",
+  "focus": "ring"
 } as const;
 
 export const presets = {
   "lab": {
     "label": "Lab",
-    "note": "Portfolio default. Serif headlines, tactile keys.",
+    "note": "Portfolio default. Serif headlines, tactile keys, the lab grid. After Shu Ding and Emil Kowalski.",
     "palette": "signal",
+    "ground": "lab",
     "type": "editorial",
     "shape": "eased",
     "depth": "tactile",
     "density": "regular",
-    "motion": "detent"
+    "motion": "detent",
+    "texture": "grid",
+    "focus": "ring"
   },
-  "paper": {
-    "label": "Paper",
-    "note": "Writing and case studies. Roomy, flat, square.",
-    "palette": "signal",
-    "type": "editorial",
+  "essay": {
+    "label": "Essay",
+    "note": "Writing and case studies. Warm paper, serif text, nothing raised. After Karri Saarinen and Benji Taylor.",
+    "palette": "sand",
+    "ground": "lab",
+    "type": "literary",
     "shape": "square",
     "depth": "flat",
     "density": "roomy",
-    "motion": "ease"
+    "motion": "ease",
+    "texture": "none",
+    "focus": "bold"
   },
   "console": {
     "label": "Console",
-    "note": "Tools and dashboards. Mono, compact, no motion.",
+    "note": "Tools. Pure black, mono, dashed rules, no motion. After Rauno Freiberg and Anthony Hobday.",
     "palette": "graphite",
+    "ground": "ink",
     "type": "mono",
     "shape": "square",
     "depth": "flat",
     "density": "compact",
-    "motion": "none"
+    "motion": "none",
+    "texture": "dashed",
+    "focus": "dashed"
   },
   "studio": {
     "label": "Studio",
-    "note": "Apps. Grotesk, soft corners, soft shadows.",
+    "note": "Apps. Black ground, Inter, soft corners. After Vercel Geist and Jason Yuan.",
     "palette": "cobalt",
+    "ground": "ink",
     "type": "grotesk",
     "shape": "soft",
     "depth": "soft",
     "density": "regular",
-    "motion": "ease"
+    "motion": "snap",
+    "texture": "none",
+    "focus": "ring"
   },
-  "daylight": {
-    "label": "Daylight",
-    "note": "System faces, round controls, nothing to download.",
-    "palette": "azure",
-    "type": "system",
+  "night": {
+    "label": "Night",
+    "note": "Friendly apps. Navy, rounded faces, springy. After Ryan Mulligan and Maggie Appleton.",
+    "palette": "midnight",
+    "ground": "lifted",
+    "type": "rounded",
     "shape": "round",
     "depth": "soft",
     "density": "regular",
-    "motion": "ease"
+    "motion": "spring",
+    "texture": "grain",
+    "focus": "bold"
   }
 } as const;

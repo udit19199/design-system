@@ -3,7 +3,7 @@ export const OUTPUTS = { css: "app/styles/tokens.css", axes: "lib/axes.ts" };
 export type Spec = { [key: string]: string | Spec };
 export type Oklch = [number, number, number];
 
-export const AXES = ["palette", "type", "shape", "depth", "density", "motion"] as const;
+export const AXES = ["palette", "ground", "type", "shape", "depth", "density", "motion", "texture", "focus"] as const;
 export type Axis = (typeof AXES)[number];
 
 export const TEXT_ROLES = ["content-primary", "content-secondary", "content-tertiary", "accent", "danger"];
@@ -61,28 +61,30 @@ export function contrast(a: Oklch, b: Oklch): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-export function resolveRole(spec: Spec, palette: string, role: string): Oklch {
+export function resolveRole(spec: Spec, palette: string, ground: string, role: string): Oklch {
   const p = group(group(spec, "palettes"), palette);
-  const raw = str(group(spec, "roles"), role);
+  const raw = str(group(spec, "roles"), role) ?? str(group(group(spec, "ground"), ground), role);
   if (raw.startsWith("n ")) return [Number(raw.slice(2)), Number(str(p, "n-c")), Number(str(p, "n-h"))];
   const ref = raw.match(/^var\(--([\w-]+)\)$/);
   const value = parseOklch(ref ? str(p, ref[1]) : raw);
-  if (!value) throw new Error(`Cannot resolve ${role} in ${palette}: ${raw}`);
+  if (!value) throw new Error(`Cannot resolve ${role} in ${palette}/${ground}: ${raw}`);
   return value;
 }
 
-export type Check = { palette: string; fg: string; bg: string; ratio: number; min: number };
+export type Check = { palette: string; ground: string; fg: string; bg: string; ratio: number; min: number };
 
 export function contrastChecks(spec: Spec): Check[] {
   const checks: Check[] = [];
   for (const palette of Object.keys(group(spec, "palettes"))) {
-    const role = (r: string) => resolveRole(spec, palette, r);
-    const add = (fg: string, bg: string, min: number) => checks.push({ palette, fg, bg, min, ratio: contrast(role(fg), role(bg)) });
-    for (const bg of SURFACES) {
-      for (const fg of TEXT_ROLES) add(fg, bg, 4.5);
-      add("border-strong", bg, 3);
+    for (const ground of Object.keys(group(spec, "ground"))) {
+      const role = (r: string) => resolveRole(spec, palette, ground, r);
+      const add = (fg: string, bg: string, min: number) => checks.push({ palette, ground, fg, bg, min, ratio: contrast(role(fg), role(bg)) });
+      for (const bg of SURFACES) {
+        for (const fg of TEXT_ROLES) add(fg, bg, 4.5);
+        add("border-strong", bg, 3);
+      }
+      add("content-on-accent", "accent", 4.5);
     }
-    add("content-on-accent", "accent", 4.5);
   }
   return checks;
 }
@@ -111,7 +113,13 @@ export function generateCss(spec: Spec): string {
   --accent-hover: oklch(from var(--accent) calc(l + var(--hover-shift)) c h);
   --wall-color: oklch(from var(--surface-page) calc(l - 0.07) c h);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --hairline: 1px;
 ${scale.join("\n")}
+}`);
+  blocks.push(`@media (min-resolution: 2dppx) {
+  [data-ds] {
+    --hairline: 0.5px;
+  }
 }`);
   blocks.push(`@media (prefers-reduced-motion: reduce) {
   [data-ds] {

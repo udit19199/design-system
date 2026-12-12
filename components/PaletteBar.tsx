@@ -14,7 +14,7 @@ export default function PaletteBar() {
   }, []);
 
   const current = palettes.find((p) => p.id === active) ?? palettes[1];
-  const hidden = usePathname() === "/kitchen-sink";
+  const hidden = ["/kitchen-sink", "/influences"].includes(usePathname());
 
   useEffect(() => {
     applyPalette(current);

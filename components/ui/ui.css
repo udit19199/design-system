@@ -4,16 +4,36 @@
   font-family: var(--font-text);
   font-size: var(--text-body);
   line-height: 1.55;
+  font-feature-settings: var(--font-features);
+  background-image: var(--texture);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 [data-ds] ::selection {
-  background: var(--accent);
-  color: var(--content-on-accent);
+  background: color-mix(in oklch, var(--accent) 40%, transparent);
+  color: var(--content-primary);
 }
 [data-ds] :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: var(--focus-width) var(--focus-style) var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+[data-ds-enter] > * {
+  animation: ds-enter calc(var(--dur-move) * 2.5) var(--ease-out) both;
+}
+[data-ds-enter] > :nth-child(2) { animation-delay: 70ms; }
+[data-ds-enter] > :nth-child(3) { animation-delay: 140ms; }
+[data-ds-enter] > :nth-child(4) { animation-delay: 210ms; }
+[data-ds-enter] > :nth-child(n + 5) { animation-delay: 280ms; }
+@keyframes ds-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-ds-enter] > * {
+    animation: none;
+  }
 }
 
 /* Button */
@@ -36,8 +56,8 @@
   transition:
     transform var(--dur-press) var(--ease-press),
     box-shadow var(--dur-press) var(--ease-press),
-    background-color 150ms var(--ease-out),
-    border-color 150ms var(--ease-out);
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out);
 }
 .ds-button[data-size="sm"] {
   height: calc(var(--control-h) - 6px);
@@ -61,6 +81,7 @@
 @media (hover: hover) and (pointer: fine) {
   .ds-button:hover:not(:disabled) {
     border-color: var(--border-strong);
+    transition-duration: var(--dur-press), var(--dur-press), 100ms, 100ms;
   }
   .ds-button[data-variant="primary"]:hover:not(:disabled) {
     border-color: transparent;
@@ -118,15 +139,17 @@
 /* Link */
 .ds-link {
   color: var(--accent);
+  font-weight: 450;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   text-decoration-color: color-mix(in oklch, var(--accent) 40%, transparent);
-  transition: text-decoration-color 150ms var(--ease-out);
+  transition: text-decoration-color 200ms var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
   .ds-link:hover {
     text-decoration-color: var(--accent);
+    transition-duration: 100ms;
   }
 }
 
@@ -144,6 +167,7 @@
   line-height: 1.3;
   letter-spacing: var(--label-tracking);
   text-transform: var(--label-case);
+  font-variant-numeric: tabular-nums slashed-zero;
 }
 .ds-field-label {
   color: var(--content-tertiary);
@@ -242,8 +266,8 @@
   box-shadow: var(--shadow-sunken);
   cursor: inherit;
   transition:
-    background-color var(--dur-move) var(--ease-out),
-    border-color var(--dur-move) var(--ease-out);
+    background-color var(--dur-move) var(--ease-move),
+    border-color var(--dur-move) var(--ease-move);
 }
 .ds-switch::after {
   content: "";
@@ -260,8 +284,8 @@
   background: var(--content-tertiary);
   box-shadow: var(--shadow-control);
   transition:
-    transform var(--dur-move) var(--ease-out),
-    background-color var(--dur-move) var(--ease-out);
+    transform var(--dur-move) var(--ease-move),
+    background-color var(--dur-move) var(--ease-move);
 }
 .ds-switch[aria-checked="true"] {
   border-color: var(--accent);
@@ -304,8 +328,8 @@
   box-shadow: var(--shadow-control);
   transform: translateX(calc(100% * var(--index)));
   transition:
-    transform var(--dur-move) var(--ease-out),
-    opacity var(--dur-move) var(--ease-out);
+    transform var(--dur-move) var(--ease-move),
+    opacity var(--dur-move) var(--ease-move);
 }
 .ds-segmented[data-empty] .ds-segmented-indicator {
   opacity: 0;
@@ -323,7 +347,7 @@
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color var(--dur-move) var(--ease-out);
+  transition: color var(--dur-move) var(--ease-move);
 }
 .ds-segment[aria-checked="true"] {
   color: var(--content-on-accent);
@@ -351,7 +375,7 @@
   align-items: end;
   justify-content: space-between;
   padding: var(--space-4) var(--space-5) var(--space-3);
-  border-bottom: 1px solid var(--border-default);
+  border-bottom: var(--hairline) solid var(--border-default);
 }
 .ds-panel-titles {
   display: grid;
