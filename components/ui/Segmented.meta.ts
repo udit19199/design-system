@@ -9,5 +9,5 @@ export const segmentedMeta = {
   limits: { maxLabelChars: 12 },
   aliases: ["tabs", "toggle group", "radio group"],
   replaces: [],
-  example: '<Segmented label="Theme" options={[{ value: "dark", label: "Dark" }, { value: "light", label: "Light" }]} value={mode} onChange={setMode} />',
+  example: '<Segmented label="Range" options={[{ value: "week", label: "Week" }, { value: "month", label: "Month" }]} value={range} onChange={setRange} />',
 } satisfies ComponentMeta;

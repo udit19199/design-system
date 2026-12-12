@@ -44,7 +44,7 @@ export default function Sink() {
     <div className="sink" data-ds {...Object.fromEntries(AXES.map((a) => [`data-${a}`, config[a]]))}>
       <header className="sink-head">
         <Kicker>Design system</Kicker>
-        <h1 className="sink-title">One look, seven dials</h1>
+        <h1 className="sink-title">One look, six dials</h1>
         <p className="sink-lede">
           Every token and component below is the real one. Pick a preset or turn any axis; the attributes at the bottom
           reproduce this exact look in any project.

@@ -4,7 +4,7 @@ import "./sink.css";
 
 export const metadata: Metadata = {
   title: "Kitchen sink",
-  description: "Every token and component of the system, under any combination of its seven axes.",
+  description: "Every token and component of the system, under any combination of its six axes.",
 };
 
 export default function KitchenSinkPage() {

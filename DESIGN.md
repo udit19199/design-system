@@ -1,8 +1,7 @@
 ---
 name: Udit
-description: One look for the portfolio and every app, built from seven axes that switch independently.
+description: One dark look for the portfolio and every app, built from six axes that switch independently.
 defaults:
-  mode: dark
   palette: signal
   type: editorial
   shape: eased
@@ -12,8 +11,7 @@ defaults:
 presets:
   lab:
     label: "Lab"
-    note: "Portfolio default. Dark, serif headlines, tactile keys."
-    mode: dark
+    note: "Portfolio default. Serif headlines, tactile keys."
     palette: signal
     type: editorial
     shape: eased
@@ -22,8 +20,7 @@ presets:
     motion: detent
   paper:
     label: "Paper"
-    note: "Writing and case studies. Light, roomy, flat."
-    mode: light
+    note: "Writing and case studies. Roomy, flat, square."
     palette: signal
     type: editorial
     shape: square
@@ -33,7 +30,6 @@ presets:
   console:
     label: "Console"
     note: "Tools and dashboards. Mono, compact, no motion."
-    mode: dark
     palette: graphite
     type: mono
     shape: square
@@ -43,7 +39,6 @@ presets:
   studio:
     label: "Studio"
     note: "Apps. Grotesk, soft corners, soft shadows."
-    mode: dark
     palette: cobalt
     type: grotesk
     shape: soft
@@ -52,76 +47,54 @@ presets:
     motion: ease
   daylight:
     label: "Daylight"
-    note: "Light apps. System faces, round controls, nothing to download."
-    mode: light
+    note: "System faces, round controls, nothing to download."
     palette: azure
     type: system
     shape: round
     depth: soft
     density: regular
     motion: ease
-modes:
-  dark:
-    surface-page: "n 0.177"
-    surface-raised: "n 0.213"
-    surface-sunken: "n 0.149"
-    content-primary: "n 0.964"
-    content-secondary: "n 0.873"
-    content-tertiary: "n 0.77"
-    content-on-accent: "n 0.149"
-    border-default: "n 0.31"
-    border-strong: "n 0.52"
-    accent: "var(--accent-dark)"
-    danger: "oklch(0.72 0.14 72.8)"
-    shine: "0.07"
-    shade: "0.55"
-    hover-shift: "0.05"
-  light:
-    surface-page: "n 0.975"
-    surface-raised: "n 0.995"
-    surface-sunken: "n 0.945"
-    content-primary: "n 0.2"
-    content-secondary: "n 0.36"
-    content-tertiary: "n 0.47"
-    content-on-accent: "n 0.99"
-    border-default: "n 0.895"
-    border-strong: "n 0.62"
-    accent: "var(--accent-light)"
-    danger: "oklch(0.52 0.13 55)"
-    shine: "0.85"
-    shade: "0.12"
-    hover-shift: "-0.05"
+roles:
+  surface-page: "n 0.177"
+  surface-raised: "n 0.213"
+  surface-sunken: "n 0.149"
+  content-primary: "n 0.964"
+  content-secondary: "n 0.873"
+  content-tertiary: "n 0.77"
+  content-on-accent: "n 0.149"
+  border-default: "n 0.31"
+  border-strong: "n 0.52"
+  accent: "var(--accent-fill)"
+  danger: "oklch(0.72 0.14 72.8)"
+  shine: "0.07"
+  shade: "0.55"
+  hover-shift: "0.05"
 palettes:
   graphite:
     label: "Graphite"
     n-h: "0"
     n-c: "0"
-    accent-dark: "oklch(0.662 0.162 262.5)"
-    accent-light: "oklch(0.52 0.2 262.5)"
+    accent-fill: "oklch(0.662 0.162 262.5)"
   signal:
     label: "Signal"
     n-h: "262.5"
     n-c: "0.008"
-    accent-dark: "oklch(0.662 0.162 262.5)"
-    accent-light: "oklch(0.52 0.2 262.5)"
+    accent-fill: "oklch(0.662 0.162 262.5)"
   cobalt:
     label: "Cobalt"
     n-h: "266"
     n-c: "0.018"
-    accent-dark: "oklch(0.65 0.177 266)"
-    accent-light: "oklch(0.5 0.21 266)"
+    accent-fill: "oklch(0.65 0.177 266)"
   azure:
     label: "Azure"
     n-h: "248"
     n-c: "0.01"
-    accent-dark: "oklch(0.7 0.14 248)"
-    accent-light: "oklch(0.51 0.15 248)"
+    accent-fill: "oklch(0.7 0.14 248)"
   steel:
     label: "Steel"
     n-h: "255"
     n-c: "0.012"
-    accent-dark: "oklch(0.68 0.09 255)"
-    accent-light: "oklch(0.5 0.09 255)"
+    accent-fill: "oklch(0.68 0.09 255)"
 type:
   editorial:
     label: "Editorial"
@@ -259,23 +232,22 @@ motion:
 
 # Udit
 
-One system for the portfolio and every app. Every screen wears the same roles; what changes between projects is a setting on seven axes, never a new color or a new component. Status: draft, decided by the agent from the lab's history (Signal palette, one blue accent, amber for errors) and waiting on Udit's review.
+One system for the portfolio and every app. Every screen wears the same roles; what changes between projects is a setting on six axes, never a new color or a new component. Status: draft, decided by the agent from the lab's history (Signal palette, one blue accent, amber for errors) and waiting on Udit's review.
 
 ## Use it
 
 Put `data-ds` and any axis attributes on the root element. An axis you leave out takes its default.
 
 ```html
-<html data-ds data-mode="light" data-palette="azure" data-type="grotesk">
+<html data-ds data-palette="azure" data-type="grotesk">
 ```
 
-Copy `app/styles/tokens.css` and `components/ui/` into the project. A preset is just a saved set of the seven attributes; `/kitchen-sink` prints the attributes for whatever you pick.
+Copy `app/styles/tokens.css` and `components/ui/` into the project. A preset is just a saved set of the six attributes; `/kitchen-sink` prints the attributes for whatever you pick.
 
 To bring your own face, override the font role on the root: `[data-ds] { --font-display: "Your Face", serif; }`. The type axis only chooses which of the loaded faces fills each role.
 
 ## Axes
 
-- **mode**: `dark` or `light`. Swaps the lightness of every neutral; components never branch on mode.
 - **palette**: the neutral tint and the one accent. Graphite is pure grey; the others tint every neutral toward the blue.
 - **type**: which faces fill display, text and label. Editorial is the signature; Mono for tools; System for zero downloads.
 - **shape**: three radii. Round turns controls into pills and keeps cards at 18px.
@@ -285,7 +257,7 @@ To bring your own face, override the font role on the root: `[data-ds] { --font-
 
 ## Colors
 
-Neutrals are written `n L`: lightness L with the palette's hue and chroma. Every role is checked by `node scripts/ds-theme.ts` on every surface, in both modes and all five palettes.
+Neutrals are written `n L`: lightness L with the palette's hue and chroma. The system is dark only. Every role is checked by `node scripts/ds-theme.ts` on every surface in every palette.
 
 - **surface-page**: The page behind everything.
   - Use: `body`, full-bleed sections.
