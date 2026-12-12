@@ -45,7 +45,7 @@ Dark warm neutral: `#111110` page, `#191918` surface, `#F4F3F1` content, `#A9A69
 
 ## Rules
 
-- This repo is the lab only. The design system lives in ~/Workspace/projects/udit-design-system and is built from what the lab keeps.
+- This repo is the lab only. Each project builds its own design system from what the lab keeps.
 
 
 - One accent. New colors go through the token set, never ad hoc hex values.
