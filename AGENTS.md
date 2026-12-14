@@ -45,7 +45,9 @@ Dark warm neutral: `#111110` page, `#191918` surface, `#F4F3F1` content, `#A9A69
 
 ## Rules
 
-- This repo is the lab only. Each project builds its own design system from what the lab keeps.
+- This repo is the lab only. Each project builds its own design system from what the lab keeps. The portfolio's is set up from scratch with `emil-design-system-setup`.
+- Method (Emil Kowalski's aiforui.dev course): style lab, curate by rating, a 50-piece interaction lab in the kept style using the `emil-*` motion skills, then `emil-design-system-setup`. Never skip the Emil skills or invent a configurator.
+- Every colour beside the accent is its sibling: same lightness and the same fraction of its hue's chroma ceiling.
 
 
 - One accent. New colors go through the token set, never ad hoc hex values.
