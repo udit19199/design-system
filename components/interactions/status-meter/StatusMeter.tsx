@@ -25,6 +25,7 @@ const finiteOrZero = (n: number) => (Number.isFinite(n) ? n : 0);
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, finiteOrZero(n)));
 
 export type StatusMeterTheme = "dark" | "light" | "system";
+export type StatusMeterShape = "pill" | "circle";
 
 export interface MeterItem {
   id?: string;
@@ -177,6 +178,7 @@ function StatusMeterRoot({
 export interface StatusMeterTriggerProps extends Omit<ComponentPropsWithoutRef<"button">, "children"> {
   label: string;
   ratio: number;
+  shape?: StatusMeterShape;
   alert?: boolean;
   muted?: boolean;
 }
@@ -184,6 +186,7 @@ export interface StatusMeterTriggerProps extends Omit<ComponentPropsWithoutRef<"
 function StatusMeterTrigger({
   label,
   ratio,
+  shape = "pill",
   alert = false,
   muted = false,
   className,
@@ -191,11 +194,21 @@ function StatusMeterTrigger({
   ...props
 }: StatusMeterTriggerProps) {
   const { open, setOpen, popoverId, triggerRef } = useStatusMeterContext();
+  const safeRatio = muted ? 0 : clamp(ratio, 0, 1);
+  const isAlert = !muted && alert;
+  const r = 6.2;
+  const c = 2 * Math.PI * r;
+  const offset = c * (1 - safeRatio);
+  const classes = ["sm-pill", shape === "circle" ? "sm-pill--circle" : "", className ?? ""]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <button
       ref={triggerRef}
       type="button"
-      className={className ? `sm-pill ${className}` : "sm-pill"}
+      className={classes}
+      aria-label={shape === "circle" ? `${label} (${Math.round(safeRatio * 100)}%)` : undefined}
       aria-haspopup="dialog"
       aria-expanded={open}
       aria-controls={popoverId}
@@ -205,10 +218,29 @@ function StatusMeterTrigger({
       }}
       {...props}
     >
-      <span className="sm-pill-label" data-muted={muted}>
-        {label}
-      </span>
-      <LedMeter ratio={muted ? 0 : ratio} segments={6} alert={!muted && alert} variant="pill" />
+      {shape === "circle" ? (
+        <svg className="sm-ring" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle className="sm-ring-track" cx="8" cy="8" r={r} strokeWidth="2" />
+          <circle
+            className="sm-ring-fill"
+            data-alert={isAlert}
+            cx="8"
+            cy="8"
+            r={r}
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeDasharray={c}
+            strokeDashoffset={offset}
+          />
+        </svg>
+      ) : (
+        <>
+          <span className="sm-pill-label" data-muted={muted}>
+            {label}
+          </span>
+          <LedMeter ratio={safeRatio} segments={6} alert={isAlert} variant="pill" />
+        </>
+      )}
     </button>
   );
 }
@@ -521,10 +553,12 @@ function StatusMeterFooter({
 
 export interface StatusMeterProps extends Omit<StatusMeterRootProps, "children" | "onCopy"> {
   label: string;
+  shape?: StatusMeterShape;
   items?: MeterItem[];
   breakdown?: Omit<StatusMeterBreakdownProps, "muted" | "alertThreshold">;
   footer?: string;
   footerAction?: ReactNode;
+  copyable?: boolean;
   muted?: boolean;
   alertThreshold?: number;
   onCopy?: (diagnostics: string) => void;
@@ -532,15 +566,19 @@ export interface StatusMeterProps extends Omit<StatusMeterRootProps, "children" 
 
 function StatusMeterBase({
   label,
+  shape,
   items,
   breakdown,
   footer,
   footerAction,
+  copyable = false,
   muted = false,
   alertThreshold = 0.9,
   onCopy,
   ...rootProps
 }: StatusMeterProps) {
+  const resolvedShape: StatusMeterShape = shape ?? (breakdown && !items?.length ? "circle" : "pill");
+  const showCopy = copyable || Boolean(onCopy);
   const { pillRatio, pillAlert, copyText } = useMemo(() => {
     const ratios: number[] = [];
     const parts: string[] = [label];
@@ -610,17 +648,23 @@ function StatusMeterBase({
             ))}
           </div>
         ) : null}
-        {footer || footerAction || copyText ? (
+        {footer || footerAction || showCopy ? (
           <StatusMeterFooter
             text={footer}
-            copyText={copyText}
+            copyText={showCopy ? copyText : undefined}
             copyLabel={`Copy ${label.toLowerCase()} diagnostics`}
             onCopy={onCopy}
             action={footerAction}
           />
         ) : null}
       </StatusMeterPopover>
-      <StatusMeterTrigger label={label} ratio={pillRatio} alert={pillAlert} muted={muted} />
+      <StatusMeterTrigger
+        label={label}
+        shape={resolvedShape}
+        ratio={pillRatio}
+        alert={pillAlert}
+        muted={muted}
+      />
     </StatusMeterRoot>
   );
 }

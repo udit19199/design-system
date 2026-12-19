@@ -167,6 +167,39 @@
 
 .sm-pill-label[data-muted="true"] { color: var(--sm-text-muted); }
 
+.sm-pill--circle {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+}
+
+.sm-pill--circle::before {
+  inset: -7px;
+}
+
+.sm-ring {
+  display: block;
+  transform: rotate(-90deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+.sm-ring-track {
+  stroke: var(--sm-track);
+}
+
+.sm-ring-fill {
+  stroke: var(--sm-bar);
+  transition: stroke-dashoffset 180ms var(--sm-ease), stroke 180ms var(--sm-ease);
+}
+
+.sm-ring-fill[data-alert="true"] {
+  stroke: var(--sm-alert);
+}
+
+
 /* Single-element GPU-composited segmented LED meter */
 .sm-meter-wrap {
   position: relative;
@@ -466,6 +499,7 @@
   .sm-popover,
   .sm-popover[data-open="true"],
   .sm-meter-fill,
+  .sm-ring-fill,
   .sm-b-row,
   .sm-copy,
   .sm-icon,

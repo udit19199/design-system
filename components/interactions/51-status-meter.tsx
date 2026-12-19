@@ -101,6 +101,7 @@ export default function StatusMeterPiece() {
             label="Sandbox"
             items={SANDBOX_ITEMS}
             footer="Pauses in 14 min"
+            copyable
           />
         ) : (
           <StatusMeter
